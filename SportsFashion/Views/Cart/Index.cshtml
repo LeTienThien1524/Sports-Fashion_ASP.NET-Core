@@ -1,0 +1,328 @@
+﻿@model List<SportsFashion.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<style>
+    
+    .quantity-control input[type=number]::-webkit-inner-spin-button,
+    .quantity-control input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .quantity-control input[type=number] {
+        -moz-appearance: textfield;
+        text-align: center;
+        box-shadow: none !important;
+        border-color: transparent !important;
+        max-width: 40px;
+        padding: 0 5px;
+    }
+
+    .quantity-control .btn {
+        padding: .25rem .5rem;
+        font-size: .8rem;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <h2 class="mb-4 fw-bold text-uppercase text-dark border-bottom pb-3">
+        <i class="fa-solid fa-bag-shopping me-2 text-warning"></i> Giỏ hàng của bạn
+    </h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fa-solid fa-check-circle me-2"></i>
+            <strong>Thành công!</strong> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (Model.Count > 0)
+    {
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden mb-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="cartTable">
+                    <thead class="bg-light text-uppercase small fw-bold text-secondary">
+
+                        <tr>
+                            <th class="py-3 ps-4 text-center" style="width: 40px;">
+                                <input type="checkbox" id="selectAll" class="form-check-input" checked />
+
+                            </th>
+                            <th class="py-3">Sản phẩm</th>
+                            <th class="py-3 text-center">Kích cỡ</th>
+
+                            <th class="py-3 text-end">Đơn giá</th>
+                            <th class="py-3 text-center" style="width: 140px;">Số lượng</th>
+                            <th class="py-3 text-end">Thành tiền</th>
+
+                            <th class="py-3 text-center" style="width: 80px;">Xóa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item
+                       in Model)
+                        {
+                            var key = item.MaSP + "_" + item.Size;
+                            <tr class="cart-item-row" data-product-id="@item.MaSP" data-size="@item.Size">
+                                <td class="text-center">
+                                    <input type="checkbox" class="form-check-input item-select" checked
+                                           data-unit-price="@item.Gia"
+                                           data-product-key="@key" />
+                                </td>
+
+                                <td class="py-3">
+                                    <div class="d-flex align-items-center">
+
+                                        <img src="~/image/@item.HinhAnh" class="rounded border me-3" width="70" height="70" style="object-fit: cover;"
+                                             onerror="this.src='/image/no-image.jpg'" />
+                                        <div>
+                                            <h6 class="mb-1 fw-bold text-dark text-truncate" style="max-width: 250px;">@item.TenSP</h6>
+
+                                            <small class="text-muted">Mã SP: @item.MaSP</small>
+                                        </div>
+
+                                    </div>
+                                </td>
+                                <td class="text-center">
+
+                                    <span class="badge bg-secondary text-white shadow-sm px-2 py-1">@item.Size</span>
+                                </td>
+                                <td class="text-end fw-bold text-secondary">@item.Gia.ToString("#,##0") đ</td>
+
+
+                                <td class="text-center">
+                                    <div class="input-group input-group-sm quantity-control mx-auto border rounded-pill" style="width: 110px;">
+
+                                        <button type="button" class="btn btn-sm btn-light btn-minus border-0 rounded-pill" data-action="minus" data-target-key="@key">
+                                            <i class="fa-solid fa-minus" style="font-size: 0.7rem;"></i>
+
+                                        </button>
+                                        <input type="number" class="form-control text-center quantity-input bg-white" id="qty-@key"
+                                               value="@item.SoLuong" min="1" data-unit-price="@item.Gia"
+                                               readonly />
+                                        <button type="button" class="btn btn-sm btn-light btn-plus border-0 rounded-pill" data-action="plus" data-target-key="@key">
+
+                                            <i class="fa-solid fa-plus" style="font-size: 0.7rem;"></i>
+                                        </button>
+
+                                    </div>
+                                </td>
+
+                                <td class="text-end fw-bold text-danger fs-6" id="total-@key">@item.ThanhTien.ToString("#,##0") đ</td>
+
+
+                                <td class="text-center">
+                                    <a asp-action="Remove" asp-route-maSP="@item.MaSP" asp-route-size="@item.Size" class="btn btn-outline-danger btn-sm rounded-circle shadow-sm delete-btn" title="Xóa khỏi giỏ">
+
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot class="bg-light">
+                        <tr>
+
+                            <td colspan="5" class="text-end py-3 fw-bold fs-5 text-dark">Tổng tiền (tạm tính):</td>
+                            <td class="text-end py-3 fw-bold fs-4 text-danger" id="cartGrandTotal">@Model.Sum(x => x.ThanhTien).ToString("#,##0") đ</td>
+                            <td></td>
+
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="card-footer bg-white p-4">
+
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <a asp-controller="Home" asp-action="Index" class="text-decoration-none fw-bold text-muted">
+                            <i class="fa-solid fa-arrow-left me-2"></i> Tiếp tục mua sắm
+
+                        </a>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <span class="text-muted me-3 fw-bold fs-5 total-footer-label" style="display:inline;">Tổng cộng:</span>
+
+                        <span class="fs-3 fw-bold text-danger total-footer-value" id="footerGrandTotal">@Model.Sum(x => x.ThanhTien).ToString("#,##0") đ</span>
+
+                        <a asp-action="Checkout" class="btn btn-warning btn-lg px-5 fw-bold text-dark shadow-sm ms-3">
+                            THANH TOÁN <i class="fa-solid fa-credit-card ms-2"></i>
+
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5 bg-white shadow-sm rounded-3">
+
+            <div class="mb-3 text-muted opacity-50">
+                <i class="fa-solid fa-cart-arrow-down fa-5x"></i>
+            </div>
+            <h4 class="text-muted fw-bold">Giỏ hàng của bạn đang trống!</h4>
+            <p class="text-secondary mb-4">Có vẻ như bạn chưa chọn được món đồ nào ưng ý.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary px-4 py-2 rounded-pill fw-bold
+shadow-sm">
+                Quay lại trang chủ
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Hàm định dạng tiền tệ Việt Nam
+        const formatCurrency = (number) => number.toLocaleString('vi-VN') + ' đ';
+
+        // Hàm gửi yêu cầu AJAX để cập nhật giỏ hàng trên server
+        const updateCartServer = async (maSP, size, soLuong) => {
+            const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
+            const response = await fetch(`/Cart/AddToCart?maSP=${maSP}&size=${size}&soLuong=${soLuong}&returnUrl=${returnUrl}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+            // Giả định thành công do Controller sẽ tự chuyển hướng sau khi xử lý.
+            return response.ok || response.status === 302;
+        };
+
+        // Hàm tính toán và cập nhật tổng tiền (CHỈ TÍNH CÁC MỤC ĐƯỢC CHỌN)
+        const updateGrandTotal = () => {
+            let grandTotal = 0;
+            const itemsChecked = document.querySelectorAll('.item-select:checked');
+
+            itemsChecked.forEach(cb => {
+                const key = cb.dataset.productKey;
+                const qtyInput = document.getElementById(`qty-${key}`);
+                const totalElement = document.getElementById(`total-${key}`);
+
+                if (qtyInput) {
+                    const qty = parseInt(qtyInput.value);
+                    const price = parseFloat(cb.dataset.unitPrice);
+                    const total = price * qty;
+
+                    // Cập nhật cột Thành tiền
+                    if(totalElement) totalElement.textContent = formatCurrency(total);
+
+                    grandTotal += total;
+                }
+            });
+
+            // Xử lý các mục KHÔNG được chọn: Cập nhật cột Thành tiền về 0 (để dễ nhìn)
+            document.querySelectorAll('.item-select:not(:checked)').forEach(cb => {
+                const key = cb.dataset.productKey;
+                const totalElement = document.getElementById(`total-${key}`);
+                if (totalElement) totalElement.textContent = formatCurrency(0);
+            });
+
+
+            // Cập nhật tổng tiền ở Table Footer và Card Footer
+            document.getElementById('cartGrandTotal').textContent = formatCurrency(grandTotal);
+            const footerTotalSpan = document.getElementById('footerGrandTotal');
+            const checkoutBtn = document.querySelector('a[asp-action="Checkout"]');
+            const footerLabel = document.querySelector('.total-footer-label');
+
+            // LOGIC LÀM MỜ NÚT THANH TOÁN KHI TỔNG TIỀN = 0 (Không có mục nào được chọn)
+            if (grandTotal === 0) {
+                if (footerTotalSpan) {
+                    footerTotalSpan.textContent = formatCurrency(0);
+                    footerTotalSpan.style.display = 'none';
+                }
+                if (footerLabel) footerLabel.style.display = 'none';
+                checkoutBtn.classList.add('disabled', 'opacity-50');
+                checkoutBtn.style.pointerEvents = 'none';
+            } else {
+                if (footerTotalSpan) {
+                    footerTotalSpan.textContent = formatCurrency(grandTotal);
+                    footerTotalSpan.style.display = 'inline';
+                }
+                if (footerLabel) footerLabel.style.display = 'inline';
+                checkoutBtn.classList.remove('disabled', 'opacity-50');
+                checkoutBtn.style.pointerEvents = 'auto';
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const selectAll = document.getElementById('selectAll');
+            const items = document.querySelectorAll('.item-select');
+
+            // 1. Logic Chọn tất cả / Tính tổng
+            selectAll.addEventListener('change', e => {
+                // Tích/Bỏ tích tất cả các item
+                items.forEach(cb => cb.checked = e.target.checked);
+                updateGrandTotal();
+            });
+
+            // Cập nhật khi item được check/uncheck HOẶC khi số lượng thay đổi
+            items.forEach(cb => cb.addEventListener('change', updateGrandTotal));
+
+            // 2. Logic Tăng/Giảm số lượng và AJAX
+            document.querySelectorAll('.quantity-control button').forEach(btn => {
+                btn.addEventListener('click', async e => {
+
+                    e.preventDefault();
+                    const key = btn.dataset.targetKey;
+                    const input = document.getElementById(`qty-${key}`);
+                    const row = input.closest('.cart-item-row');
+
+                    const maSP = row.dataset.productId;
+                    const size = row.dataset.size;
+
+                    let currentQty = parseInt(input.value);
+                    let newQty = currentQty;
+                    let soLuongThayDoi = 0;
+
+                    if (btn.dataset.action === 'plus') {
+                        newQty = currentQty + 1;
+                        soLuongThayDoi = 1;
+                    } else if (btn.dataset.action === 'minus' && currentQty > 1) {
+                        newQty = currentQty - 1;
+                        soLuongThayDoi = -1;
+                    } else if (btn.dataset.action === 'minus' && currentQty === 1) {
+                        if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng không?')) {
+                            window.location.href = `/Cart/Remove?maSP=${maSP}&size=${size}`;
+                            return;
+                        } else {
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+
+                    if (soLuongThayDoi !== 0) {
+                        const success = await updateCartServer(maSP, size, soLuongThayDoi);
+                        if (success) {
+                            // Cập nhật giao diện
+                            input.value = newQty;
+                            updateGrandTotal();
+                        } else {
+                            alert('Lỗi: Không thể cập nhật giỏ hàng lúc này.');
+                        }
+                    }
+                });
+            });
+
+            // 3. Logic Xóa sản phẩm (Xác nhận)
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (!confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?')) {
+                        e.preventDefault();
+                    }
+                });
+            });
+
+            // 4. Gọi hàm tính tổng lần đầu khi tải trang
+            updateGrandTotal();
+        });
+    </script>
+}

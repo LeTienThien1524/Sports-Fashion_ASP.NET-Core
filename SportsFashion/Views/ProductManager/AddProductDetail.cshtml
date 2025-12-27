@@ -1,0 +1,38 @@
+﻿@model SportsFashion.Models.ChiTietSanPham
+
+@{
+    ViewData["Title"] = "Thêm Tồn kho/Size";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="fw-bold mb-4 text-success"><i class="fa-solid fa-cubes me-2"></i> @ViewData["Title"] cho SP: @Model.MaSP</h2>
+
+<div class="card shadow border-0 p-4" style="max-width: 500px;">
+    <form asp-action="AddProductDetail">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="MaSP" />
+
+        <div class="mb-3">
+            <label asp-for="Size" class="form-label fw-bold">Kích cỡ (Size)</label>
+            <input asp-for="Size" class="form-control" placeholder="VD: S, M, L, XL" />
+            <span asp-validation-for="Size" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SoLuong" class="form-label fw-bold">Số lượng tồn kho</label>
+            <input asp-for="SoLuong" type="number" min="0" class="form-control" />
+            <span asp-validation-for="SoLuong" class="text-danger"></span>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success me-2"><i class="fa-solid fa-save me-1"></i> Lưu tồn kho</button>
+            <a asp-action="Details" asp-route-id="@Model.MaSP" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Hủy</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

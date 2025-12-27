@@ -1,0 +1,56 @@
+﻿@model SportsFashion.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Sửa Người dùng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-user-pen me-2"></i> @ViewData["Title"] - Mã: @Model.MaND</h2>
+
+<div class="card shadow border-0 p-4">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="MaND" />
+        <input type="hidden" asp-for="MatKhau" /> @* Giữ nguyên mật khẩu *@
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="TenND" class="form-label fw-bold">Họ Tên</label>
+                <input asp-for="TenND" class="form-control" />
+                <span asp-validation-for="TenND" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label fw-bold">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="SoDienThoai" class="form-label fw-bold">Điện thoại</label>
+                <input asp-for="SoDienThoai" class="form-control" />
+                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Quyen" class="form-label fw-bold">Quyền truy cập</label>
+                <select asp-for="Quyen" class="form-select" asp-items="new SelectList(ViewBag.QuyenList)">
+                </select>
+                <span asp-validation-for="Quyen" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="DiaChi" class="form-label fw-bold">Địa chỉ</label>
+                <textarea asp-for="DiaChi" class="form-control"></textarea>
+                <span asp-validation-for="DiaChi" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary me-2"><i class="fa-solid fa-floppy-disk me-1"></i> Lưu thay đổi</button>
+            <a asp-action="Index" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Hủy</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

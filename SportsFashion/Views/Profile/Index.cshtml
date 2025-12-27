@@ -1,0 +1,292 @@
+﻿@model SportsFashion.Models.NguoiDung
+@{
+    ViewData["Title"] = "Trang tài khoản";
+    var orders = ViewBag.Orders as List<SportsFashion.Models.DonHang>;
+
+    // Lấy trạng thái hiện tại
+    var statusQuery = Context.Request.Query["status"].FirstOrDefault();
+    var currentStatus = ViewData["CurrentStatus"] as string ?? statusQuery ?? "Tất cả";
+
+    // Biến quyết định tab nào active
+    var activateOrdersTab = !string.IsNullOrEmpty(statusQuery);
+    var infoTabActive = !activateOrdersTab;
+    var ordersTabActive = activateOrdersTab;
+    var changePassTabActive = false; // Tab đổi mật khẩu sẽ active khi bấm trực tiếp bằng JS nếu muốn
+
+    // Định nghĩa các trạng thái lọc
+    var statusFilters = new List<(string value, string displayName, string iconClass)>
+    {
+        ("Tất cả", "Tất cả", "fa-solid fa-border-all"),
+        ("Chờ xử lý", "Chờ xử lý", "fa-solid fa-clock"),
+        ("Đang giao", "Đang giao", "fa-solid fa-truck-fast"),
+        ("Đã giao", "Đã giao", "fa-solid fa-check-double"),
+        ("Đã hủy", "Đã hủy", "fa-solid fa-ban")
+    };
+}
+
+<div class="container mt-5 mb-5">
+
+    <!-- Alert Success / Error -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0" role="alert">
+            <i class="fa-solid fa-circle-exclamation me-2"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="card shadow border-0 rounded-4 overflow-hidden text-center mb-4">
+                <div class="card-header border-0 py-4" style="background-color: #0f172a;">
+                    <div class="mb-3">
+                        <i class="fa-solid fa-circle-user fa-5x text-secondary bg-white rounded-circle border border-4 border-warning p-1"></i>
+                    </div>
+                    <h5 class="text-white fw-bold mb-0">@Model.TenND</h5>
+                    <small class="text-white-50">Thành viên thân thiết</small>
+                </div>
+                <div class="list-group list-group-flush text-start" id="list-tab" role="tablist">
+                    <a class="list-group-item list-group-item-action py-3 px-4 border-0 fw-bold @(infoTabActive ? "active" : "text-secondary")"
+                       id="list-info-list" data-bs-toggle="list" href="#list-info" role="tab"
+                       style="border-left: 4px solid @(infoTabActive ? "#f59e0b" : "transparent");">
+                        <i class="fa-solid fa-user-pen me-2"></i> Thông tin tài khoản
+                    </a>
+                    <a class="list-group-item list-group-item-action py-3 px-4 border-0 fw-bold @(ordersTabActive ? "active" : "text-secondary")"
+                       id="list-orders-list" data-bs-toggle="list" href="#list-orders" role="tab"
+                       style="border-left: 4px solid @(ordersTabActive ? "#f59e0b" : "transparent");">
+                        <i class="fa-solid fa-box-open me-2"></i> Lịch sử đơn hàng
+                    </a>
+                    <a class="list-group-item list-group-item-action py-3 px-4 border-0 fw-bold @(changePassTabActive ? "active" : "text-secondary")"
+                       id="list-change-pass-list" data-bs-toggle="list" href="#list-change-pass" role="tab"
+                       style="border-left: 4px solid @(changePassTabActive ? "#f59e0b" : "transparent");">
+                        <i class="fa-solid fa-lock me-2"></i> Đổi mật khẩu
+                    </a>
+                    <a asp-controller="Account" asp-action="Logout" class="list-group-item list-group-item-action py-3 px-4 border-0 fw-bold text-danger">
+                        <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="col-lg-9">
+            <div class="tab-content" id="nav-tabContent">
+
+                <!-- Thông tin tài khoản -->
+                <div class="tab-pane fade @(infoTabActive ? "show active" : "")" id="list-info" role="tabpanel">
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-header bg-white py-3 border-bottom">
+                            <h5 class="mb-0 fw-bold text-uppercase" style="color: #0f172a;">
+                                <i class="fa-solid fa-id-card me-2 text-warning"></i> Cập nhật thông tin
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <form asp-action="Update" method="post" asp-controller="Profile">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold text-secondary">Email (Tên đăng nhập)</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light border-0"><i class="fa-solid fa-envelope text-muted"></i></span>
+                                            <input type="text" class="form-control bg-light border-0 text-muted" value="@Model.Email" readonly disabled />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold text-secondary">Họ và tên</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-user text-muted"></i></span>
+                                            <input asp-for="TenND" class="form-control border-start-0 ps-0" required />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold text-secondary">Số điện thoại</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-phone text-muted"></i></span>
+                                            <input asp-for="SoDienThoai" class="form-control border-start-0 ps-0" />
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold text-secondary">Địa chỉ mặc định</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white border-end-0 pt-2 align-items-start"><i class="fa-solid fa-location-dot text-muted"></i></span>
+                                            <textarea asp-for="DiaChi" class="form-control border-start-0 ps-0" rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-end">
+                                    <button type="submit" class="btn btn-warning fw-bold text-dark px-4 py-2 shadow-sm">
+                                        <i class="fa-solid fa-floppy-disk me-2"></i> Lưu thay đổi
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lịch sử đơn hàng -->
+                <div class="tab-pane fade @(ordersTabActive ? "show active" : "")" id="list-orders" role="tabpanel">
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                        <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0 fw-bold text-uppercase" style="color: #0f172a;">
+                                <i class="fa-solid fa-clipboard-list me-2 text-warning"></i> Đơn hàng của tôi
+                            </h5>
+                            <span class="badge bg-light text-dark border">Tổng: @(orders?.Count ?? 0) đơn (@currentStatus)</span>
+                        </div>
+
+                        <div class="card-body p-0">
+                            <ul class="nav nav-pills bg-light bg-opacity-50 p-3 mb-0 border-bottom justify-content-start flex-wrap" id="status-filter" role="tablist">
+                                @foreach (var filter in statusFilters)
+                                {
+                                    var isActive = filter.value == currentStatus;
+                                    <li class="nav-item me-2 mb-2" role="presentation">
+                                        <a class="nav-link btn btn-sm rounded-pill py-2 px-3 @(isActive ? "active bg-dark text-white" : "text-dark bg-white border shadow-sm") fw-bold small"
+                                           asp-controller="Profile"
+                                           asp-action="Index"
+                                           asp-route-status="@filter.value"
+                                           role="tab">
+                                            <i class="@filter.iconClass me-1"></i> @filter.displayName
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+
+                            @if (orders != null && orders.Count > 0)
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead class="bg-light text-secondary small text-uppercase">
+                                            <tr>
+                                                <th class="py-3 ps-4">Mã ĐH</th>
+                                                <th class="py-3">Ngày đặt</th>
+                                                <th class="py-3">Tổng tiền</th>
+                                                <th class="py-3 text-center">Trạng thái</th>
+                                                <th class="py-3 text-center">Chi tiết</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in orders)
+                                            {
+                                                <tr>
+                                                    <td class="ps-4 fw-bold text-primary">#@item.MaDH</td>
+                                                    <td class="text-secondary"><i class="fa-regular fa-calendar me-1"></i> @item.NgayDat.ToString("dd/MM/yyyy")</td>
+                                                    <td class="fw-bold text-danger">@item.TongTien.ToString("#,##0") đ</td>
+                                                    <td class="text-center">
+                                                        @{
+                                                            string status = item.TrangThai;
+                                                            string badgeClass = status switch
+                                                            {
+                                                                "Chờ xử lý" => "bg-secondary bg-opacity-10 text-secondary border border-secondary",
+                                                                "Đang giao" => "bg-warning bg-opacity-10 text-dark border border-warning",
+                                                                "Đã giao" => "bg-success bg-opacity-10 text-success border border-success",
+                                                                "Đã hủy" => "bg-danger bg-opacity-10 text-danger border border-danger",
+                                                                _ => "bg-dark bg-opacity-10 text-dark border border-dark"
+                                                            };
+                                                        }
+                                                        <span class="badge @badgeClass px-3 rounded-pill">@item.TrangThai</span>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <a asp-action="OrderDetails" asp-route-id="@item.MaDH" class="btn btn-outline-dark btn-sm rounded-circle shadow-sm" title="Xem chi tiết">
+                                                            <i class="fa-solid fa-eye"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-center py-5">
+                                    <i class="fa-solid fa-box-open fa-3x text-muted mb-3 opacity-50"></i>
+                                    <p class="text-muted mb-3">Bạn chưa có đơn hàng nào @(currentStatus != "Tất cả" ? $"ở trạng thái '{currentStatus}'" : "")</p>
+                                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-sm px-4 rounded-pill">Mua sắm ngay</a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Đổi mật khẩu -->
+                <div class="tab-pane fade @(changePassTabActive ? "show active" : "")" id="list-change-pass" role="tabpanel">
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-header bg-white py-3 border-bottom">
+                            <h5 class="mb-0 fw-bold text-uppercase" style="color: #0f172a;">
+                                <i class="fa-solid fa-lock me-2 text-warning"></i> Đổi mật khẩu
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <form asp-action="ChangePassword" asp-controller="Profile" method="post">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold text-secondary">Mật khẩu hiện tại</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white border-end-0">
+                                                <i class="fa-solid fa-lock text-muted"></i>
+                                            </span>
+                                            <input type="password" name="CurrentPassword" class="form-control border-start-0 ps-0" required />
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold text-secondary">Mật khẩu mới</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white border-end-0">
+                                                <i class="fa-solid fa-key text-muted"></i>
+                                            </span>
+                                            <input type="password" name="NewPassword" class="form-control border-start-0 ps-0" required />
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold text-secondary">Xác nhận mật khẩu mới</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white border-end-0">
+                                                <i class="fa-solid fa-key text-muted"></i>
+                                            </span>
+                                            <input type="password" name="ConfirmPassword" class="form-control border-start-0 ps-0" required />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-end">
+                                    <button type="submit" class="btn btn-warning fw-bold text-dark px-4 py-2 shadow-sm">
+                                        <i class="fa-solid fa-floppy-disk me-2"></i> Đổi mật khẩu
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .list-group-item.active {
+        background-color: #f8f9fa;
+        color: #0f172a;
+        border-color: rgba(0,0,0,0.125);
+        border-left: 4px solid #f59e0b !important;
+    }
+
+    .list-group-item {
+        transition: all 0.2s;
+        border-left: 4px solid transparent;
+    }
+
+        .list-group-item:hover {
+            background-color: #f1ff9;
+            color: #d97706;
+        }
+
+    .nav-link.active.bg-dark {
+        background-color: #0f172a !important;
+    }
+</style>

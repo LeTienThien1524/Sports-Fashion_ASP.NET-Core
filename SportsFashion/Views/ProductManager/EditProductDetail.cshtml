@@ -1,0 +1,46 @@
+﻿@model SportsFashion.Models.ChiTietSanPham
+
+@{
+    ViewData["Title"] = "Sửa Số lượng tồn kho";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="fw-bold mb-4 text-warning"><i class="fa-solid fa-boxes-packing me-2"></i> @ViewData["Title"]</h2>
+
+<div class="card shadow border-0 p-4" style="max-width: 500px;">
+    <form asp-action="EditProductDetail">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="MaSP" />
+        <input type="hidden" asp-for="Size" />
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Mã Sản phẩm</label>
+            <input value="@Model.MaSP" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Kích cỡ (Size)</label>
+            <input value="@Model.Size" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SoLuong" class="form-label fw-bold">Số lượng tồn kho</label>
+            <input asp-for="SoLuong" type="number" min="0" class="form-control" />
+            <span asp-validation-for="SoLuong" class="text-danger"></span>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-between">
+            <div>
+                <button type="submit" name="action" value="Save" class="btn btn-warning text-dark me-2"><i class="fa-solid fa-floppy-disk me-1"></i> Cập nhật Số lượng</button>
+                <a asp-action="Details" asp-route-id="@Model.MaSP" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Hủy</a>
+            </div>
+            <button type="submit" name="action" value="Delete" class="btn btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa Size @Model.Size này không?');"><i class="fa-solid fa-trash-can me-1"></i> Xóa Size</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

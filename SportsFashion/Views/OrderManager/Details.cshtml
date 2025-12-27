@@ -1,0 +1,110 @@
+﻿@model SportsFashion.Models.DonHang
+
+@{
+    ViewData["Title"] = "Chi tiết Đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var statusList = new List<string> { "Chờ xử lý", "Đang giao", "Đã giao", "Đã hủy" };
+}
+
+<h2 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-file-invoice me-2"></i> @ViewData["Title"] - Mã: @Model.MaDH</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow border-0 mb-4">
+            <div class="card-header bg-white fw-bold text-primary">Thông tin chung</div>
+            <div class="card-body">
+                <dl class="row small">
+                    <dt class="col-sm-4">Mã Đơn hàng</dt>
+                    <dd class="col-sm-8 fw-bold text-dark">@Model.MaDH</dd>
+
+                    <dt class="col-sm-4">Khách hàng</dt>
+                    <dd class="col-sm-8">@Model.NguoiDung.TenND (@Model.NguoiDung.MaND)</dd>
+
+                    <dt class="col-sm-4">Ngày đặt</dt>
+                    <dd class="col-sm-8">@Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-4">Tổng tiền</dt>
+                    <dd class="col-sm-8 fw-bold text-danger fs-5">@Model.TongTien.ToString("N0") đ</dd>
+
+                    <dt class="col-sm-4">PT Thanh toán</dt>
+                    <dd class="col-sm-8">@Model.PhuongThucTT</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card shadow border-0 mb-4">
+            <div class="card-header bg-white fw-bold text-success">Thông tin giao hàng</div>
+            <div class="card-body">
+                <dl class="row small">
+                    <dt class="col-sm-4">Người nhận</dt>
+                    <dd class="col-sm-8">@Model.TenNguoiNhan</dd>
+
+                    <dt class="col-sm-4">SĐT</dt>
+                    <dd class="col-sm-8">@Model.SoDienThoai</dd>
+
+                    <dt class="col-sm-4">Địa chỉ</dt>
+                    <dd class="col-sm-8">@Model.DiaChiGiaoHang</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow border-0 mb-4">
+            <div class="card-header bg-white fw-bold text-warning">Cập nhật Trạng thái</div>
+            <div class="card-body">
+                @{
+                    string currentBadgeClass = Model.TrangThai switch
+                    {
+                        "Đã giao" => "bg-success",
+                        "Đã hủy" => "bg-danger",
+                        _ => "bg-warning text-dark",
+                    };
+                }
+                <p class="fw-bold">Trạng thái hiện tại: <span class="badge @currentBadgeClass fs-6">@Model.TrangThai</span></p>
+
+                <form asp-action="UpdateStatus" method="post">
+                    <input type="hidden" name="id" value="@Model.MaDH" />
+                    <div class="input-group">
+                        <select name="trangThai" class="form-select">
+                            @foreach (var status in statusList)
+                            {
+                                <option value="@status" selected="@(status == Model.TrangThai)">@status</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-primary">Cập nhật</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow border-0">
+            <div class="card-header bg-white fw-bold">Chi tiết sản phẩm đã đặt</div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in Model.ChiTietDonHangs)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center small">
+                            <div>
+                                <strong class="text-dark">@item.SanPham.TenSP</strong> (@item.MaSP)
+                                <small class="text-muted"> - Size: @item.Size</small>
+                            </div>
+                            <span class="text-muted">
+                                @item.SoLuong x @item.GiaBan.ToString("N0") đ
+                            </span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Quay lại danh sách</a>
+</div>

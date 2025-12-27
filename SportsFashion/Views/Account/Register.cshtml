@@ -1,0 +1,58 @@
+﻿@model SportsFashion.Models.NguoiDung
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header text-white text-center py-4" style="background-color: #0f172a;">
+                    <h3 class="mb-0 fw-bold text-uppercase"><i class="fa-solid fa-user-plus me-2 text-warning"></i> Đăng Ký</h3>
+                </div>
+                <div class="card-body p-4 bg-white">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger d-flex align-items-center">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i> @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-action="Register" method="post">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-secondary">Họ và tên</label>
+                                <input asp-for="TenND" class="form-control bg-light" placeholder="Ví dụ: Nguyễn Văn A" required />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-secondary">Email</label>
+                                <input asp-for="Email" type="email" class="form-control bg-light" placeholder="name@example.com" required />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-secondary">Số điện thoại</label>
+                                <input asp-for="SoDienThoai" class="form-control bg-light" placeholder="09xx..." />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-secondary">Mật khẩu</label>
+                                <input asp-for="MatKhau" type="password" class="form-control bg-light" required />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-secondary">Địa chỉ</label>
+                                <textarea asp-for="DiaChi" class="form-control bg-light" rows="2" placeholder="Địa chỉ giao hàng..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success fw-bold py-2 shadow-sm text-uppercase">Hoàn tất đăng ký</button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3 pt-3 border-top">
+                        <span class="text-muted small">Đã có tài khoản?</span>
+                        <a asp-action="Login" class="text-decoration-none fw-bold ms-1" style="color: #0f172a;">Đăng nhập</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

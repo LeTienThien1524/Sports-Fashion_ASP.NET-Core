@@ -1,0 +1,65 @@
+﻿@model List<SportsFashion.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Quản lý Sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-boxes-stacked me-2"></i> @ViewData["Title"]</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="row mb-3 align-items-center">
+    <div class="col-md-6 d-flex">
+        <a asp-action="Create" class="btn btn-success me-3"><i class="fa-solid fa-plus me-1"></i> Thêm Sản phẩm mới</a>
+    </div>
+    <div class="col-md-6">
+        <form asp-action="Index" method="get">
+            <div class="input-group">
+                <input type="text" name="searchString" class="form-control" placeholder="Tìm theo Tên hoặc Mã sản phẩm..." value="@ViewData["CurrentFilter"]" />
+                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light text-uppercase small fw-bold text-secondary">
+                    <tr>
+                        <th class="py-3 ps-4" style="width: 80px;">Ảnh</th>
+                        <th class="py-3">Mã SP</th>
+                        <th class="py-3">Tên Sản phẩm</th>
+                        <th class="py-3">Danh mục</th>
+                        <th class="py-3 text-end">Giá bán</th>
+                        <th class="py-3 text-center" style="width: 150px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <img src="~/image/@item.HinhAnh" alt="@item.TenSP" width="50" height="50" style="object-fit: cover; border-radius: 5px;" onerror="this.src='/images/no-image.jpg'" />
+                            </td>
+                            <td>@item.MaSP</td>
+                            <td class="fw-bold text-dark">@item.TenSP</td>
+                            <td>@item.DanhMuc.TenDM</td>
+                            <td class="text-end fw-bold text-danger">@item.Gia.ToString("N0") đ</td>
+                            <td class="text-center">
+                                <a asp-action="Details" asp-route-id="@item.MaSP" class="btn btn-sm btn-info text-white me-1" title="Chi tiết & Tồn kho"><i class="fa-solid fa-clipboard-list"></i></a>
+                                <a asp-action="Edit" asp-route-id="@item.MaSP" class="btn btn-sm btn-warning text-dark me-1" title="Sửa thông tin"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.MaSP" class="btn btn-sm btn-danger text-white" title="Xóa" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm @item.TenSP không?');"><i class="fa-solid fa-trash-can"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

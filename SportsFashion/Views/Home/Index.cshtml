@@ -1,0 +1,187 @@
+﻿@model IEnumerable<SportsFashion.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+    var currentCategory = ViewBag.CurrentCategory as string;
+    var danhMucs = ViewBag.DanhMucs as List<SportsFashion.Models.DanhMuc>;
+
+    var minPrice = ViewData["minPrice"] as string ?? Context.Request.Query["minPrice"].ToString();
+    var maxPrice = ViewData["maxPrice"] as string ?? Context.Request.Query["maxPrice"].ToString();
+}
+
+<div class="container mt-4 mb-5">
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+
+            <div class="card shadow border-0 rounded-3 overflow-hidden mb-4">
+                <div class="card-header text-white text-uppercase fw-bold py-3" style="background-color: #0f172a;">
+                    <i class="fa-solid fa-bars me-2 text-warning"></i> Danh Mục
+                </div>
+
+                <div class="list-group list-group-flush border-bottom">
+                    <a asp-action="Index" class="list-group-item list-group-item-action py-3 fw-bold @(string.IsNullOrEmpty(currentCategory) ? "bg-light text-warning" : "text-dark")"
+                       style="@(string.IsNullOrEmpty(currentCategory) ? "border-left: 4px solid #f59e0b;" : "")">
+                        <i class="fa-solid fa-layer-group me-2"></i> Tất cả sản phẩm
+                    </a>
+                </div>
+
+                <div class="accordion accordion-flush" id="categoryAccordion">
+                    @if (danhMucs != null)
+                    {
+                        var parentCats = danhMucs.Where(d => string.IsNullOrEmpty(d.MaDMCha)).ToList();
+
+                        foreach (var parent in parentCats)
+                        {
+                            var childCats = danhMucs.Where(d => d.MaDMCha == parent.MaDM).ToList();
+                            bool isExpanded = (currentCategory == parent.MaDM) || childCats.Any(c => c.MaDM == currentCategory);
+                            string collapseId = "collapse_" + parent.MaDM;
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading_@parent.MaDM">
+                                    <button class="accordion-button fw-bold @(isExpanded ? "" : "collapsed")" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#@collapseId"
+                                            style="color: #0f172a; box-shadow: none; background-color: #fff;">
+                                        @parent.TenDM
+                                    </button>
+                                </h2>
+                                <div id="@collapseId" class="accordion-collapse collapse @(isExpanded ? "show" : "")"
+                                     data-bs-parent="#categoryAccordion">
+                                    <div class="accordion-body p-0 bg-light">
+                                        <div class="list-group list-group-flush">
+                                            @foreach (var child in childCats)
+                                            {
+                                                <a asp-action="Index" asp-route-categoryId="@child.MaDM"
+                                                   class="list-group-item list-group-item-action ps-5 border-0 small @(currentCategory == child.MaDM ? "text-warning fw-bold bg-white" : "text-secondary")"
+                                                   style="@(currentCategory == child.MaDM ? "border-left: 4px solid #f59e0b !important;" : "")">
+                                                    <i class="fa-solid fa-angle-right me-1 @(currentCategory == child.MaDM ? "text-warning" : "text-muted")"></i> @child.TenDM
+                                                </a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="card shadow border-0 rounded-3 overflow-hidden">
+                <div class="card-header text-white text-uppercase fw-bold py-3" style="background-color: #0f172a;">
+                    <i class="fa-solid fa-filter me-2 text-warning"></i> Lọc Giá
+                </div>
+                <div class="card-body bg-light">
+                    <form asp-action="Index" method="get">
+                        <input type="hidden" name="searchString" value="@ViewBag.CurrentFilter" />
+                        <input type="hidden" name="categoryId" value="@ViewBag.CurrentCategory" />
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-secondary">Khoảng giá (VNĐ):</label>
+                            <div class="d-flex align-items-center mb-2">
+                                <input type="number" name="minPrice" class="form-control form-control-sm border-0" placeholder="Từ" value="@minPrice">
+                                <span class="mx-2 text-muted">-</span>
+                                <input type="number" name="maxPrice" class="form-control form-control-sm border-0" placeholder="Đến" value="@maxPrice">
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-warning btn-sm fw-bold text-dark shadow-sm">Áp dụng</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                <h4 class="text-uppercase fw-bold text-dark mb-0"><i class="fa-solid fa-layer-group text-warning me-2"></i> Sản Phẩm</h4>
+                <span class="badge bg-light text-dark border">@ViewBag.TotalItems kết quả</span>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @if (Model.Count() > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        <div class="col">
+                            <div class="card h-100 shadow-sm border-0 position-relative" style="transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <div class="position-relative p-3 bg-white text-center" style="height: 240px; display: flex; align-items: center; justify-content: center;">
+                                    <a asp-action="Details" asp-route-id="@item.MaSP">
+                                        <img src="~/image/@item.HinhAnh" class="card-img-top" alt="@item.TenSP"
+                                             style="max-height: 200px; max-width: 100%; object-fit: contain;"
+                                             onerror="this.onerror=null;this.src='/images/no-image.jpg';">
+                                    </a>
+                                </div>
+
+                                <div class="card-body d-flex flex-column border-top bg-light bg-opacity-10">
+                                    <small class="text-muted text-uppercase mb-1" style="font-size: 0.75rem;">@item.DanhMuc?.TenDM</small>
+                                    <h6 class="card-title text-truncate mb-2">
+                                        <a asp-action="Details" asp-route-id="@item.MaSP" class="text-decoration-none fw-bold text-dark hover-text-warning">@item.TenSP</a>
+                                    </h6>
+
+                                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                                        <span class="fw-bold fs-5 text-danger">@item.Gia.ToString("#,##0") đ</span>
+                                        <a asp-action="Details" asp-route-id="@item.MaSP" class="btn btn-sm btn-outline-primary rounded-circle shadow-sm" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <div class="alert alert-light text-center py-5 shadow-sm border rounded-3">
+                            <i class="fa-solid fa-box-open fa-4x mb-3 text-secondary opacity-50"></i>
+                            <h4 class="text-muted">Không tìm thấy sản phẩm nào!</h4>
+                            <p class="mb-3 text-secondary">Hãy thử thay đổi bộ lọc hoặc tìm kiếm từ khóa khác.</p>
+                            <a asp-action="Index" class="btn btn-primary mt-2 px-4 rounded-pill">Xem tất cả</a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (ViewBag.TotalPages > 1)
+            {
+                <nav aria-label="Page navigation" class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                            <a class="page-link shadow-sm border-0 mx-1 rounded text-dark" asp-action="Index"
+                               asp-route-page="@(ViewBag.CurrentPage - 1)"
+                               asp-route-searchString="@ViewBag.CurrentFilter"
+                               asp-route-categoryId="@ViewBag.CurrentCategory"
+                               asp-route-minPrice="@minPrice"
+                               asp-route-maxPrice="@maxPrice">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </a>
+                        </li>
+
+                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                        {
+                            <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                                <a class="page-link shadow-sm border-0 mx-1 rounded @(ViewBag.CurrentPage == i ? "bg-dark text-white border-dark" : "text-dark")"
+                                   asp-action="Index"
+                                   asp-route-page="@i"
+                                   asp-route-searchString="@ViewBag.CurrentFilter"
+                                   asp-route-categoryId="@ViewBag.CurrentCategory"
+                                   asp-route-minPrice="@minPrice"
+                                   asp-route-maxPrice="@maxPrice">@i</a>
+                            </li>
+                        }
+
+                        <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                            <a class="page-link shadow-sm border-0 mx-1 rounded text-dark" asp-action="Index"
+                               asp-route-page="@(ViewBag.CurrentPage + 1)"
+                               asp-route-searchString="@ViewBag.CurrentFilter"
+                               asp-route-categoryId="@ViewBag.CurrentCategory"
+                               asp-route-minPrice="@minPrice"
+                               asp-route-maxPrice="@maxPrice">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        </div>
+    </div>
+</div>

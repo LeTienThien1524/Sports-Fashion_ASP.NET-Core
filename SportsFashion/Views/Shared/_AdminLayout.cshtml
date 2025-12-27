@@ -1,0 +1,155 @@
+﻿@using Microsoft.AspNetCore.Http
+@using SportsFashion.Models
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SportsFashion | Quản Trị</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SportsFashion.styles.css" asp-append-version="true" />
+
+    <style>
+        body {
+            font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #334155;
+        }
+
+        .navbar {
+            background-color: #0f172a;
+            border-bottom: 3px solid #f59e0b;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        .nav-link {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 0.5rem 0.8rem !important;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                color: #f59e0b !important;
+            }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            background-color: #1e293b; 
+            color: #cbd5e1;
+            padding: 1rem;
+            position: fixed;
+            top: 70px;
+            bottom: 0;
+            overflow-y: auto;
+            border-right: 3px solid #f59e0b;
+        }
+
+        .content-wrapper {
+            flex-grow: 1;
+            margin-left: 250px;
+            padding: 1.5rem;
+        }
+
+        .sidebar a {
+            color: #cbd5e1;
+            transition: 0.2s;
+            padding: 0.6rem 0.5rem;
+            display: block;
+            border-radius: 0.3rem;
+            text-decoration: none;
+        }
+
+            .sidebar a:hover, .sidebar a.active {
+                color: #0f172a;
+                background-color: #f59e0b;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark shadow-sm fixed-top">
+            <div class="container-fluid">
+
+                <a class="navbar-brand p-0 me-4" asp-area="" asp-controller="Admin" asp-action="Index">
+                    <img src="~/image/Logo_Sports_Fashion.png" alt="SportsFashion" style="height: 45px; width: auto; object-fit: contain;">
+                </a>
+
+                <span class="navbar-brand text-warning fw-bold d-none d-lg-inline">QUẢN TRỊ HỆ THỐNG</span>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end align-items-center">
+
+                    <ul class="navbar-nav align-items-center">
+
+                        @if (HttpContextAccessor.HttpContext.Session.GetInt32("MaND") != null)
+                        {
+                                <li class="nav-item d-flex align-items-center">
+                                    <span class="text-white fw-bold me-3">
+                                        <i class="fa-solid fa-circle-user fa-lg me-1 text-warning"></i> 
+                                    Admin @HttpContextAccessor.HttpContext.Session.GetString("TenND")
+                                    </span>
+
+                                    <a asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-warning fw-bold">
+                                        <i class="fa-solid fa-right-from-bracket me-1"></i> Đăng xuất
+                                    </a>
+                                </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="admin-layout">
+
+        <div class="sidebar">
+            <h6 class="text-white text-uppercase mt-2 mb-3">Menu Quản Lý</h6>
+            <ul class="list-unstyled">
+                <li class="mb-2">
+                    <a asp-controller="Admin" asp-action="Index" class="fw-bold"><i class="fa-solid fa-chart-line me-2"></i>Dashboard</a>
+                </li>
+                <li class="mb-2">
+                    <a asp-controller="UserManager" asp-action="Index"><i class="fa-solid fa-users me-2"></i>Quản lý Người dùng</a>
+                </li>
+                <li class="mb-2">
+                    <a asp-controller="CategoryManager" asp-action="Index"><i class="fa-solid fa-tags me-2"></i>Quản lý Danh mục</a>
+                </li>
+                <li class="mb-2">
+                    <a asp-controller="ProductManager" asp-action="Index"><i class="fa-solid fa-box-open me-2"></i>Quản lý Sản phẩm</a>
+                </li>
+                <li class="mb-2">
+                    <a asp-controller="OrderManager" asp-action="Index"><i class="fa-solid fa-clipboard-list me-2"></i>Quản lý Đơn hàng</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="content-wrapper">
+            <main role="main">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

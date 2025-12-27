@@ -1,0 +1,45 @@
+﻿@model SportsFashion.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Chi tiết Người dùng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-id-card me-2"></i> @ViewData["Title"]</h2>
+
+<div class="card shadow border-0">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3 fw-bold">Mã Người dùng</dt>
+            <dd class="col-sm-9">@Model.MaND</dd>
+
+            <dt class="col-sm-3 fw-bold">Họ Tên</dt>
+            <dd class="col-sm-9 fw-bold text-dark">@Model.TenND</dd>
+
+            <dt class="col-sm-3 fw-bold">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3 fw-bold">Điện thoại</dt>
+            <dd class="col-sm-9">@Model.SoDienThoai</dd>
+
+            <dt class="col-sm-3 fw-bold">Địa chỉ</dt>
+            <dd class="col-sm-9">@Model.DiaChi</dd>
+
+            <dt class="col-sm-3 fw-bold">Quyền</dt>
+            <dd class="col-sm-9">
+                @if (Model.Quyen == "Admin")
+                {
+                    <span class="badge bg-danger fs-6">Admin</span>
+                }
+                else
+                {
+                    <span class="badge bg-success fs-6">@Model.Quyen</span>
+                }
+            </dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <a asp-action="Edit" asp-route-id="@Model.MaND" class="btn btn-warning text-dark me-2"><i class="fa-solid fa-pen-to-square me-1"></i> Sửa</a>
+        <a asp-action="Index" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Quay lại danh sách</a>
+    </div>
+</div>

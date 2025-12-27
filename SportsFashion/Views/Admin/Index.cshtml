@@ -1,0 +1,277 @@
+﻿@using SportsFashion.Models
+@using System.Text.Json;
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    // Lấy dữ liệu cho biểu đồ từ ViewBag
+    var monthlyRevenueJson = JsonSerializer.Serialize(ViewBag.MonthlyRevenueData);
+    var categorySalesJson = JsonSerializer.Serialize(ViewBag.CategorySalesData);
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<h2 class="mb-4 text-primary text-uppercase fw-bold"><i class="fa-solid fa-chart-bar me-2"></i> Tổng Quan Hệ Thống</h2>
+
+<div class="row mb-4 g-4">
+    @* THỐNG KÊ KẾT HỢP *@
+    <div class="col-lg-3 col-md-6">
+        <div class="card bg-success text-white shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-dollar-sign fa-2x opacity-50 me-3"></i>
+                    <div>
+                        <p class="text-uppercase fw-bold mb-1">Doanh Thu</p>
+                        <h3 class="card-title">@ViewBag.Revenue.ToString("#,##0") đ</h3>
+                    </div>
+                </div>
+                <p class="card-text small mt-2">Tổng tiền từ đơn đã hoàn thành</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card bg-primary text-white shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-clipboard-list fa-2x opacity-50 me-3"></i>
+                    <div>
+                        <p class="text-uppercase fw-bold mb-1">Đơn Hàng</p>
+                        <h3 class="card-title">@ViewBag.TotalOrders</h3>
+                    </div>
+                </div>
+                <p class="card-text small mt-2">Tổng đơn hàng đã đặt</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card bg-warning text-dark shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-box-open fa-2x opacity-50 me-3"></i>
+                    <div>
+                        <p class="text-uppercase fw-bold mb-1">Sản Phẩm</p>
+                        <h3 class="card-title">@ViewBag.TotalProducts</h3>
+                    </div>
+                </div>
+                <p class="card-text small mt-2">Mã sản phẩm trong kho</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <div class="card bg-info text-dark shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-users fa-2x opacity-50 me-3"></i>
+                    <div>
+                        <p class="text-uppercase fw-bold mb-1">Khách Hàng</p>
+                        <h3 class="card-title">@ViewBag.TotalUsers</h3>
+                    </div>
+                </div>
+                <p class="card-text small mt-2">Tài khoản thành viên</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-header fw-bold bg-light text-primary"><i class="fa-solid fa-clock-rotate-left me-2"></i> 5 Đơn hàng Gần nhất</div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    @if (ViewBag.RecentOrders != null && ((List<SportsFashion.Models.DonHang>)ViewBag.RecentOrders).Count > 0)
+                    {
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="bg-light text-uppercase small fw-bold text-secondary">
+                                <tr>
+                                    <th class="py-3 ps-4">Mã ĐH</th>
+                                    <th class="py-3">Khách hàng</th>
+                                    <th class="py-3">Ngày đặt</th>
+                                    <th class="py-3 text-end">Tổng tiền</th>
+                                    <th class="py-3">Trạng thái</th>
+                                    <th class="py-3 text-center" style="width: 100px;">Chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var order in ViewBag.RecentOrders)
+                                {
+                                    <tr>
+                                        <td class="ps-4">@order.MaDH</td>
+                                        <td>@order.NguoiDung.TenND</td>
+                                        <td>@order.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td class="text-end fw-bold text-danger">@order.TongTien.ToString("N0") đ</td>
+                                        <td>
+                                            @{
+                                                string badgeClass = order.TrangThai switch
+                                                {
+                                                    "Đã giao" => "bg-success",
+                                                    "Đã hủy" => "bg-danger",
+                                                    _ => "bg-warning text-dark",
+                                                };
+                                            }
+                                            <span class="badge @badgeClass">@order.TrangThai</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <a asp-controller="OrderManager" asp-action="Details" asp-route-id="@order.MaDH" class="btn btn-sm btn-info text-white"><i class="fa-solid fa-magnifying-glass"></i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info m-3 text-center">
+                            <i class="fa-solid fa-info-circle me-2"></i> Hiện chưa có đơn hàng nào được đặt trong hệ thống.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    @* BIỂU ĐỒ DOANH THU THEO THÁNG *@
+    <div class="col-lg-8">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header fw-bold bg-light text-primary">Biểu đồ Doanh thu 12 tháng gần nhất</div>
+            <div class="card-body">
+                <canvas id="monthlyRevenueChart" style="max-height: 400px;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    @* BIỂU ĐỒ TRÒN SẢN PHẨM THEO DANH MỤC *@
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header fw-bold bg-light text-primary">Sản phẩm bán được theo Danh mục (SL)</div>
+            <div class="card-body d-flex justify-content-center align-items-center">
+                <canvas id="categorySalesChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Dữ liệu JSON được truyền từ Controller
+        const monthlyRevenueData = @Html.Raw(monthlyRevenueJson);
+        const categorySalesData = @Html.Raw(categorySalesJson);
+
+        // Hàm định dạng tiền tệ
+        const formatCurrency = (number) => number.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' }).replace('₫', 'đ');
+
+        // --- 1. BIỂU ĐỒ DOANH THU THEO THÁNG ---
+
+        // Chuẩn bị dữ liệu
+        const monthlyLabels = monthlyRevenueData.map(item => `T${item.Month}/${item.Year}`);
+        const monthlyValues = monthlyRevenueData.map(item => item.Total);
+
+        const monthlyRevenueChart = new Chart(document.getElementById('monthlyRevenueChart'), {
+            type: 'bar',
+            data: {
+                labels: monthlyLabels,
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: monthlyValues,
+                    backgroundColor: 'rgba(255, 165, 0, 0.7)', // Màu vàng cam
+                    borderColor: 'rgb(255, 165, 0)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                // Hiển thị giá trị lớn ở trục Y dạng gọn (VD: 100M, 1B)
+                                if (value >= 1000000000) {
+                                    return (value / 1000000000).toFixed(1) + ' Tỷ';
+                                }
+                                if (value >= 1000000) {
+                                    return (value / 1000000).toFixed(1) + ' Tr';
+                                }
+                                return value;
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += formatCurrency(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- 2. BIỂU ĐỒ TRÒN SẢN PHẨM THEO DANH MỤC ---
+
+        // Chuẩn bị dữ liệu
+        const categoryLabels = categorySalesData.map(item => item.CategoryName);
+        const categoryValues = categorySalesData.map(item => item.TotalQuantity);
+
+        const categorySalesChart = new Chart(document.getElementById('categorySalesChart'), {
+            type: 'pie',
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    data: categoryValues,
+                    backgroundColor: [
+                        '#4285F4', // Blue
+                        '#EA4335', // Red
+                        '#FBBC05', // Yellow
+                        '#34A853', // Green
+                        '#FF6384', // Pink
+                        '#FF9F40'  // Orange
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                 responsive: true,
+                 maintainAspectRatio: false,
+                 plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const value = context.parsed;
+                                const percentage = ((value / total) * 100).toFixed(1) + '%';
+                                return label + value + ' sản phẩm (' + percentage + ')';
+                            }
+                        }
+                    }
+                 }
+            }
+        });
+    </script>
+}

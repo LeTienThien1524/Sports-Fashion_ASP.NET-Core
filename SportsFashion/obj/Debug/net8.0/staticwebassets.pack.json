@@ -1,0 +1,693 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\SportsFashion.bundle.scp.css",
+      "PackagePath": "staticwebassets\\SportsFashion.xrgcwtu8sd.bundle.scp.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_AC__Milan_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_AC__Milan_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Arsenal_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Arsenal_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Bayern_Munich_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Bayern_Munich_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Chelsea_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Chelsea_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Inter_Milan_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Inter_Milan_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Juventus_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Juventus_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Liverpool_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Liverpool_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Manchester_City_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Manchester_City_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Manchester_United_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Manchester_United_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Napoli_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Napoli_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Paris_Saint_Germain_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Paris_Saint_Germain_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Real_Madrid_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Real_Madrid_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_Tottenham_Hotspur_25-26.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_Tottenham_Hotspur_25-26.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_bong_chuyen.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_bong_chuyen.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_bra_tap_gym_Nike_Indy.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_bra_tap_gym_Nike_Indy.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_cau_long_Lining_Breathable.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_cau_long_Lining_Breathable.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_chay_bo_Adidas_ClimaCool.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_chay_bo_Adidas_ClimaCool.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_dau_NBA_Los_Angeles_Lakers.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_dau_NBA_Los_Angeles_Lakers.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_hoodie_the_thao_Puma_Run.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_hoodie_the_thao_Puma_Run.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_khoac_DTBrazil.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_khoac_DTBrazil.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_khoac_chong_gio_Nike_Windrunner.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_khoac_chong_gio_Nike_Windrunner.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_khoac_tap_yoga_Reebok_Training.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_khoac_tap_yoga_Reebok_Training.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_polo_the_thao_Under_Armour.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_polo_the_thao_Under_Armour.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_tank-top_tap_gym_nam_Nike_Pro.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_tank-top_tap_gym_nam_Nike_Pro.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_the_thao_Pickleball_Team_Edition.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_the_thao_Pickleball_Team_Edition.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_the_thao_nu_Adidas_Aeroready.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_the_thao_nu_Adidas_Aeroready.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_thi_dau_bong_chuyen_Mizuno_Wave_Team.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_thi_dau_bong_chuyen_Mizuno_Wave_Team.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_thun_the_thao_Nike_Dri-FIT_Nam.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_thun_the_thao_Nike_Dri-FIT_Nam.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Ao_trainning_DTVN.jpg",
+      "PackagePath": "staticwebassets\\image\\Ao_trainning_DTVN.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Balo_cau_long_Yonex_BAG2312T03.jpg",
+      "PackagePath": "staticwebassets\\image\\Balo_cau_long_Yonex_BAG2312T03.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Balo_tap_gym_Under_Armour_Hustle_Pro.jpg",
+      "PackagePath": "staticwebassets\\image\\Balo_tap_gym_Under_Armour_Hustle_Pro.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Balo_tennis_Wilson_Team_Backpack.jpg",
+      "PackagePath": "staticwebassets\\image\\Balo_tennis_Wilson_Team_Backpack.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Balo_the_thao_Nike_Brasilia_9.5.jpg",
+      "PackagePath": "staticwebassets\\image\\Balo_the_thao_Nike_Brasilia_9.5.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Bang_co_tay_Under_Armour_Performance.jpg",
+      "PackagePath": "staticwebassets\\image\\Bang_co_tay_Under_Armour_Performance.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Bang_tran_the_thao_Nike.jpg",
+      "PackagePath": "staticwebassets\\image\\Bang_tran_the_thao_Nike.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Banner1.png",
+      "PackagePath": "staticwebassets\\image\\Banner1.png"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Banner2.png",
+      "PackagePath": "staticwebassets\\image\\Banner2.png"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Banner3.png",
+      "PackagePath": "staticwebassets\\image\\Banner3.png"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Banner4.png",
+      "PackagePath": "staticwebassets\\image\\Banner4.png"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Binh_giu_nhiet_CamelBak_Eddy+.jpg",
+      "PackagePath": "staticwebassets\\image\\Binh_giu_nhiet_CamelBak_Eddy+.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Binh_nuoc_Nike_HyperFuel_710ml.jpg",
+      "PackagePath": "staticwebassets\\image\\Binh_nuoc_Nike_HyperFuel_710ml.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Binh_nuoc_inox_Lock&Lock_Sports.jpg",
+      "PackagePath": "staticwebassets\\image\\Binh_nuoc_inox_Lock&Lock_Sports.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Binh_shaker_the_thao_BlenderBottle.jpg",
+      "PackagePath": "staticwebassets\\image\\Binh_shaker_the_thao_BlenderBottle.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Bong_Molten_F5A5000.jpg",
+      "PackagePath": "staticwebassets\\image\\Bong_Molten_F5A5000.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Bong_chuyen_Mikasa_V200W.jpg",
+      "PackagePath": "staticwebassets\\image\\Bong_chuyen_Mikasa_V200W.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Bong_pickleball_Onix_Fuse_Indoor.jpg",
+      "PackagePath": "staticwebassets\\image\\Bong_pickleball_Onix_Fuse_Indoor.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Bong_ro_Spalding_TF-1000_Legacy.jpg",
+      "PackagePath": "staticwebassets\\image\\Bong_ro_Spalding_TF-1000_Legacy.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_balo_tui_thethao.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_balo_tui_thethao.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_binhnuoc_thethao.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_binhnuoc_thethao.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_bong_chuyen.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_bong_chuyen.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_bong_da.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_bong_da.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_bong_ro.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_bong_ro.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_cau_long.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_cau_long.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_chaybo_dibo.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_chaybo_dibo.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_giaythethao_nam.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_giaythethao_nam.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_giaythethao_nu.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_giaythethao_nu.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_gym_workout.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_gym_workout.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_khan_bangcotay.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_khan_bangcotay.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_pickleball.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_pickleball.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_quanaothethao_nam.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_quanaothethao_nam.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_quanaothethao_nu.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_quanaothethao_nu.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Danh_muc_tat_thethao.jpg",
+      "PackagePath": "staticwebassets\\image\\Danh_muc_tat_thethao.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Day_khang_luc_PowerBand_Pro.jpg",
+      "PackagePath": "staticwebassets\\image\\Day_khang_luc_PowerBand_Pro.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Gang_tay_tap_gym_Under_Armour.jpg",
+      "PackagePath": "staticwebassets\\image\\Gang_tay_tap_gym_Under_Armour.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Gang_tay_thu_mon_Puma_Ultra_Grip_1.jpg",
+      "PackagePath": "staticwebassets\\image\\Gang_tay_thu_mon_Puma_Ultra_Grip_1.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_bong_chuyen_Asics_Sky_Elite_FF_3.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_bong_chuyen_Asics_Sky_Elite_FF_3.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_bong_da_Adidas_Predator_Accuracy.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_bong_da_Adidas_Predator_Accuracy.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_bong_da_Toni_11_Pro.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_bong_da_Toni_11_Pro.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_bong_ro_Jordan_Luka_3.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_bong_ro_Jordan_Luka_3.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_bong_ro_Nike_Air_Zoom_G.T._Jump_2.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_bong_ro_Nike_Air_Zoom_G.T._Jump_2.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_cau_long_Victor_P9200.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_cau_long_Victor_P9200.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_chay_bo_ASICS_Nam_NOVABLAST_4_PLATINUM.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_chay_bo_ASICS_Nam_NOVABLAST_4_PLATINUM.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_chay_bo_Adidas_Runfalcon_5.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_chay_bo_Adidas_Runfalcon_5.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_chay_bo_Adidas_Ultraboost_Light.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_chay_bo_Adidas_Ultraboost_Light.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_chay_bo_INFINITY_4.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_chay_bo_INFINITY_4.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_chay_bo_Nike_Air_Zoom_Pegasus_41.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_chay_bo_Nike_Air_Zoom_Pegasus_41.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_chay_trail_Salomon_Speedcross_6.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_chay_trail_Salomon_Speedcross_6.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_gym_Nike_Metcon_9.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_gym_Nike_Metcon_9.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_pickleball_ASICS_Gel-Renma.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_pickleball_ASICS_Gel-Renma.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_sneaker_Puma_Smash_V2.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_sneaker_Puma_Smash_V2.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_tennis_Asics_Court_FF_3.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_tennis_Asics_Court_FF_3.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Giay_thoi_trang_Puma_Cali_Dream.jpg",
+      "PackagePath": "staticwebassets\\image\\Giay_thoi_trang_Puma_Cali_Dream.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Khan_the_thao_tham_hut_nhanh_Nike_Cooling_Towel.jpg",
+      "PackagePath": "staticwebassets\\image\\Khan_the_thao_tham_hut_nhanh_Nike_Cooling_Towel.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Logo_Sports_Fashion.png",
+      "PackagePath": "staticwebassets\\image\\Logo_Sports_Fashion.png"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Quan_chay_bo_Puma_Run_Ultra.jpg",
+      "PackagePath": "staticwebassets\\image\\Quan_chay_bo_Puma_Run_Ultra.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Quan_legging_gym_nu_Adidas_3-Stripes.jpg",
+      "PackagePath": "staticwebassets\\image\\Quan_legging_gym_nu_Adidas_3-Stripes.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Quan_legging_the_thao_Lululemon_Align.jpg",
+      "PackagePath": "staticwebassets\\image\\Quan_legging_the_thao_Lululemon_Align.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Quan_short_bong_ro_Jordan_Essentials.jpg",
+      "PackagePath": "staticwebassets\\image\\Quan_short_bong_ro_Jordan_Essentials.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Quan_short_the_thao_Adidas_Own_The_Run.jpg",
+      "PackagePath": "staticwebassets\\image\\Quan_short_the_thao_Adidas_Own_The_Run.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Quan_the_thao_bong_chuyen_Mizuno.jpg",
+      "PackagePath": "staticwebassets\\image\\Quan_the_thao_bong_chuyen_Mizuno.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Tat_Adidas_Performance.jpg",
+      "PackagePath": "staticwebassets\\image\\Tat_Adidas_Performance.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Tat_chay_bo_Adidas_Performance.jpg",
+      "PackagePath": "staticwebassets\\image\\Tat_chay_bo_Adidas_Performance.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Tat_chong_truot_bong_chuyen_Nike.jpg",
+      "PackagePath": "staticwebassets\\image\\Tat_chong_truot_bong_chuyen_Nike.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Tat_co_cao_Under_Armour_HeatGear.jpg",
+      "PackagePath": "staticwebassets\\image\\Tat_co_cao_Under_Armour_HeatGear.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Tat_co_cao_bong_ro_Under_Armour.jpg",
+      "PackagePath": "staticwebassets\\image\\Tat_co_cao_bong_ro_Under_Armour.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Tat_co_ngan_Nike_Everyday_Plus.jpg",
+      "PackagePath": "staticwebassets\\image\\Tat_co_ngan_Nike_Everyday_Plus.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Tui_deo_cheo_the_thao_Puma_Challenger.jpg",
+      "PackagePath": "staticwebassets\\image\\Tui_deo_cheo_the_thao_Puma_Challenger.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Tui_duffel_Adidas_Defender_4.jpg",
+      "PackagePath": "staticwebassets\\image\\Tui_duffel_Adidas_Defender_4.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Vay_tennis_NikeCourt_Dri_FIT_Advantage.jpg",
+      "PackagePath": "staticwebassets\\image\\Vay_tennis_NikeCourt_Dri_FIT_Advantage.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Vot_Pickleball_Selkirk_Luxx_Control_Air_Epic.jpg",
+      "PackagePath": "staticwebassets\\image\\Vot_Pickleball_Selkirk_Luxx_Control_Air_Epic.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Vot_cau_long_Lining_Tectonic_7I.jpg",
+      "PackagePath": "staticwebassets\\image\\Vot_cau_long_Lining_Tectonic_7I.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Vot_cau_long_Yonex_Astrox_100ZZ.jpg",
+      "PackagePath": "staticwebassets\\image\\Vot_cau_long_Yonex_Astrox_100ZZ.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\Vot_pickleball_Selkirk_SLK_Halo_Control.jpg",
+      "PackagePath": "staticwebassets\\image\\Vot_pickleball_Selkirk_SLK_Halo_Control.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\bbc1cfee-24f4-4d74-816e-cbd7eabf7caf.jpg",
+      "PackagePath": "staticwebassets\\image\\bbc1cfee-24f4-4d74-816e-cbd7eabf7caf.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\e010ddf6-290f-4441-b38c-c1a045128713.jpg",
+      "PackagePath": "staticwebassets\\image\\e010ddf6-290f-4441-b38c-c1a045128713.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\image\\qr_viettelmoney.jpg",
+      "PackagePath": "staticwebassets\\image\\qr_viettelmoney.jpg"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "D:\\source\\repos\\SportsFashion\\SportsFashion\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.SportsFashion.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.SportsFashion.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.SportsFashion.props",
+      "PackagePath": "build\\SportsFashion.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.SportsFashion.props",
+      "PackagePath": "buildMultiTargeting\\SportsFashion.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.SportsFashion.props",
+      "PackagePath": "buildTransitive\\SportsFashion.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

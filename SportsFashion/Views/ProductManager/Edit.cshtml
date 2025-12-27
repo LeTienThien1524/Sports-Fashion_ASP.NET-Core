@@ -1,0 +1,62 @@
+﻿@model SportsFashion.Models.SanPham
+
+@{
+    ViewData["Title"] = "Sửa Sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="fw-bold mb-4 text-warning"><i class="fa-solid fa-box-open me-2"></i> @ViewData["Title"] - @Model.MaSP</h2>
+
+<div class="card shadow border-0 p-4">
+    <form asp-action="Edit" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="MaSP" />
+        <input type="hidden" asp-for="HinhAnh" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Mã Sản phẩm (Không sửa)</label>
+                <input value="@Model.MaSP" class="form-control" readonly />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="TenSP" class="form-label fw-bold">Tên Sản phẩm</label>
+                <input asp-for="TenSP" class="form-control" />
+                <span asp-validation-for="TenSP" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="MaDM" class="form-label fw-bold">Danh mục</label>
+                <select asp-for="MaDM" class="form-select" asp-items="ViewBag.MaDM"></select>
+                <span asp-validation-for="MaDM" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Gia" class="form-label fw-bold">Giá bán (đ)</label>
+                <input asp-for="Gia" type="number" step="1000" class="form-control" />
+                <span asp-validation-for="Gia" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="MoTa" class="form-label fw-bold">Mô tả</label>
+                <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="MoTa" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label for="imageFile" class="form-label fw-bold">Hình ảnh mới (Để trống nếu không thay đổi)</label>
+                <input type="file" name="imageFile" id="imageFile" class="form-control" />
+                @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                {
+                    <small class="text-muted mt-1 d-block">Ảnh hiện tại: @Model.HinhAnh</small>
+                }
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-warning text-dark me-2"><i class="fa-solid fa-pen-to-square me-1"></i> Lưu thay đổi</button>
+            <a asp-action="Details" asp-route-id="@Model.MaSP" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Hủy</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

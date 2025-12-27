@@ -1,0 +1,45 @@
+﻿@model SportsFashion.Models.DanhMuc
+
+@{
+    ViewData["Title"] = "Sửa Danh mục";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="fw-bold mb-4 text-warning"><i class="fa-solid fa-folder-open me-2"></i> @ViewData["Title"] - @Model.MaDM</h2>
+
+<div class="card shadow border-0 p-4" style="max-width: 600px;">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="MaDM" />
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Mã Danh mục (Không sửa)</label>
+            <input value="@Model.MaDM" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="TenDM" class="form-label fw-bold">Tên Danh mục</label>
+            <input asp-for="TenDM" class="form-control" />
+            <span asp-validation-for="TenDM" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="MaDMCha" class="form-label fw-bold">Danh mục Cha (Chọn nếu là danh mục con)</label>
+            <select asp-for="MaDMCha" class="form-select" asp-items="ViewBag.MaDMCha">
+                <option value="">-- Chọn Danh mục Cha --</option>
+            </select>
+            <span asp-validation-for="MaDMCha" class="text-danger"></span>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-warning text-dark me-2"><i class="fa-solid fa-pen-to-square me-1"></i> Lưu thay đổi</button>
+            <a asp-action="Index" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Hủy</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
