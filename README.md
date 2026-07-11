@@ -104,7 +104,7 @@ dotnet run
 Ứng dụng sẽ chạy tại địa chỉ:
 
 ```text
-https://localhost:xxxx
+http://localhost:5154
 ```
 
 ## Hình ảnh giao diện
