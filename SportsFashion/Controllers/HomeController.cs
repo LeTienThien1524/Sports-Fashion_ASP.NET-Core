@@ -1,115 +1,132 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SportsFashion.Data;
-using Microsoft.AspNetCore.Http;
 
-public class HomeController : Controller
+namespace SportsFashion.Controllers
 {
-    private readonly SportsFashionContext _context;
-    // Inject IHttpContextAccessor
-    private readonly IHttpContextAccessor _httpContextAccessor;
-
-    // CONSTRUCTOR: Nhận thêm IHttpContextAccessor
-    public HomeController(SportsFashionContext context, IHttpContextAccessor httpContextAccessor)
+    public class HomeController : Controller
     {
-        _context = context;
-        _httpContextAccessor = httpContextAccessor;
-    }
+        private readonly SportsFashionContext _context;
 
-    // string minPrice, string maxPrice vào tham số
-    public async Task<IActionResult> Index(string searchString, string categoryId, string minPrice, string maxPrice, int page = 1)
-    {
-        var cartController = new CartController(_context);
-
-        // Gán Context hiện tại cho CartController để nó có thể truy cập Session
-        cartController.ControllerContext = new ControllerContext { HttpContext = _httpContextAccessor.HttpContext };
-
-        int pageSize = 8; // Số sản phẩm trên mỗi trang
-
-        // 1. Query cơ bản
-        var productsQuery = _context.SanPhams.Include(p => p.DanhMuc).AsQueryable();
-
-        // 2. Lọc (Tìm kiếm & Danh mục)
-        if (!string.IsNullOrEmpty(searchString))
+        public HomeController(SportsFashionContext context)
         {
-            productsQuery = productsQuery.Where(p => p.TenSP.Contains(searchString));
-        }
-        if (!string.IsNullOrEmpty(categoryId))
-        {
-            productsQuery = productsQuery.Where(p => p.MaDM == categoryId);
+            _context = context;
         }
 
-        decimal? min = null;
-        decimal? max = null;
-
-        // Chuyển đổi minPrice từ string sang decimal an toàn
-        if (decimal.TryParse(minPrice, out decimal resultMin))
+        public async Task<IActionResult> Index(
+            string? searchString,
+            string? categoryId,
+            decimal? minPrice,
+            decimal? maxPrice,
+            string? sortOrder,
+            int page = 1)
         {
-            min = resultMin;
-            // Truyền giá trị string về View để giữ lại trên ô input
-            ViewData["minPrice"] = minPrice;
+            const int pageSize = 8;
+
+            var query = _context.SanPhams
+                .Include(x => x.DanhMuc)
+                .Include(x => x.ChiTietSanPhams)
+                .AsQueryable();
+
+            // 1. Bộ lọc tìm kiếm theo Tên hoặc Mã chuỗi
+            if (!string.IsNullOrWhiteSpace(searchString))
+            {
+                query = query.Where(x =>
+                    x.TenSP.Contains(searchString) ||
+                    x.MaSP.Contains(searchString));
+            }
+
+            // 2. Bộ lọc theo danh mục sản phẩm
+            if (!string.IsNullOrWhiteSpace(categoryId))
+            {
+                query = query.Where(x => x.MaDM == categoryId);
+            }
+
+            // 3. Bộ lọc giá tối thiểu
+            if (minPrice.HasValue)
+            {
+                query = query.Where(x => x.Gia >= minPrice.Value);
+            }
+
+            // 4. Bộ lọc giá tối đa
+            if (maxPrice.HasValue)
+            {
+                query = query.Where(x => x.Gia <= maxPrice.Value);
+            }
+
+            // 5. Xử lý sắp xếp linh hoạt
+            query = sortOrder switch
+            {
+                "price_asc" => query.OrderBy(x => x.Gia),
+                "price_desc" => query.OrderByDescending(x => x.Gia),
+                "name_asc" => query.OrderBy(x => x.TenSP),
+                "name_desc" => query.OrderByDescending(x => x.TenSP),
+                _ => query.OrderByDescending(x => x.MaSP) // Mặc định hiển thị sản phẩm mới nhất
+            };
+
+            var totalItems = await query.CountAsync();
+            var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
+            if (page < 1) page = 1;
+            if (page > totalPages && totalPages > 0) page = totalPages;
+
+            var products = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            // Gửi dữ liệu đồng bộ ra View
+            ViewBag.DanhMucs = await _context.DanhMucs.OrderBy(x => x.TenDM).ToListAsync();
+            ViewBag.CurrentSearch = searchString;
+            ViewBag.CurrentCategory = categoryId;
+            ViewBag.CurrentMinPrice = minPrice;
+            ViewBag.CurrentMaxPrice = maxPrice;
+            ViewBag.CurrentSort = sortOrder;
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+            ViewBag.TotalItems = totalItems;
+
+            return View(products);
         }
 
-        // Chuyển đổi maxPrice từ string sang decimal an toàn
-        if (decimal.TryParse(maxPrice, out decimal resultMax))
+        public async Task<IActionResult> Details(string id)
         {
-            max = resultMax;
-            ViewData["maxPrice"] = maxPrice;
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                return NotFound();
+            }
+
+            var product = await _context.SanPhams
+                .Include(x => x.DanhMuc)
+                .Include(x => x.ChiTietSanPhams)
+                .FirstOrDefaultAsync(x => x.MaSP == id);
+
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            // Lấy danh sách sản phẩm liên quan thuộc cùng danh mục (Loại trừ sản phẩm hiện tại)
+            var relatedProducts = await _context.SanPhams
+                .Include(x => x.DanhMuc)
+                .Where(x => x.MaDM == product.MaDM && x.MaSP != product.MaSP)
+                .Take(4)
+                .ToListAsync();
+
+            ViewBag.RelatedProducts = relatedProducts;
+
+            return View(product);
         }
 
-        // Áp dụng điều kiện lọc: Giá >= MinPrice
-        if (min.HasValue)
+        public IActionResult Privacy()
         {
-            productsQuery = productsQuery.Where(p => p.Gia >= min.Value);
+            return View();
         }
 
-        // Áp dụng điều kiện lọc: Giá <= MaxPrice
-        if (max.HasValue)
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
         {
-            productsQuery = productsQuery.Where(p => p.Gia <= max.Value);
+            return View();
         }
-
-        // 4. Phân trang
-        // Tổng số sản phẩm thỏa mãn điều kiện
-        int totalItems = await productsQuery.CountAsync();
-
-        // Tính tổng số trang
-        int totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
-
-        // Lấy dữ liệu trang hiện tại
-        var products = await productsQuery
-                            .Skip((page - 1) * pageSize)
-                            .Take(pageSize)
-                            .ToListAsync();
-
-        // 5. Truyền dữ liệu bổ sung ra View
-        ViewBag.DanhMucs = await _context.DanhMucs.ToListAsync();
-        ViewBag.CurrentFilter = searchString;
-        ViewBag.CurrentCategory = categoryId;
-
-        // Dữ liệu phân trang
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages;
-        ViewBag.TotalItems = totalItems;
-
-        return View(products);
-    }
-
-    public async Task<IActionResult> Details(string id)
-    {
-        if (id == null) return NotFound();
-
-        var product = await _context.SanPhams
-            .Include(p => p.ChiTietSanPhams)
-            .FirstOrDefaultAsync(m => m.MaSP == id);
-
-        if (product == null) return NotFound();
-
-        return View(product);
-    }
-
-    public IActionResult Privacy()
-    {
-        return View();
     }
 }

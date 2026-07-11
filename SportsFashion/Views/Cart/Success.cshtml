@@ -2,25 +2,30 @@
     ViewData["Title"] = "Đặt hàng thành công";
 }
 
-<div class="container py-5">
+<div class="container py-5 mt-4 mb-4">
     <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow-lg border-0 rounded-4 text-center">
-                <div class="card-body p-5">
-                    <i class="fa-solid fa-circle-check fa-4x text-success mb-4"></i>
-                    <h2 class="fw-bold text-dark mb-3">ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <div class="col-md-8 col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4 text-center overflow-hidden">
+                <div class="py-4 text-white" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+                    <i class="fa-solid fa-circle-check fa-4x text-success mb-2 drop-shadow"></i>
+                    <h3 class="fw-bold text-uppercase text-warning m-0 tracking-wide">Đặt hàng thành công!</h3>
+                </div>
 
-                    <p class="lead text-muted">Cảm ơn bạn đã tin tưởng và mua sắm tại Sports Fashion. Đơn hàng của bạn đang chờ được xử lý.</p>
-                    <p class="text-secondary small">Chúng tôi sẽ gửi email xác nhận và thông tin theo dõi đơn hàng đến bạn sớm nhất.</p>
+                <div class="card-body p-5 bg-white">
+                    <p class="lead text-dark fw-semibold mb-3">Cảm ơn bạn đã tin tưởng mua sắm trang phục tại Sports Fashion.</p>
+                    <p class="text-secondary small mb-4" style="line-height: 1.6;">
+                        Yêu cầu đặt hàng đã được ghi nhận trên hệ thống và chuyển trạng thái chờ xử lý bốc kho.
+                        Chúng tôi sẽ liên hệ xác nhận lộ trình bưu tá hoặc gửi email thông tin số hóa vận đơn đến bạn trong thời gian sớm nhất.
+                    </p>
 
-                    <hr class="my-4" />
+                    <hr class="my-4 text-muted opacity-25" />
 
-                    <div class="d-grid gap-2 d-md-block">
-                        <a asp-controller="Home" asp-action="Index" class="btn btn-primary fw-bold px-4 py-2">
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-warning btn-md fw-bold px-4 py-2 text-dark rounded-3 shadow-sm">
                             <i class="fa-solid fa-store me-2"></i> Tiếp tục mua sắm
                         </a>
-                        <a asp-controller="Profile" asp-action="Index" class="btn btn-outline-dark fw-bold px-4 py-2">
-                            <i class="fa-solid fa-list-check me-2"></i> Xem đơn hàng
+                        <a asp-controller="Profile" asp-action="Index" class="btn btn-outline-dark btn-md fw-bold px-4 py-2 rounded-3">
+                            <i class="fa-solid fa-clipboard-list me-2 text-primary"></i> Xem lịch sử đơn hàng
                         </a>
                     </div>
                 </div>

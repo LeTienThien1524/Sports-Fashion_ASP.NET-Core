@@ -37,9 +37,18 @@ namespace SportsFashion.Models
         [StringLength(50)]
         public string PhuongThucTT { get; set; }
 
+        // =========================
+        // Thêm cho VNPay
+        // =========================
+        [StringLength(100)]
+        public string? MaGiaoDich { get; set; }
+
+        public DateTime? NgayThanhToan { get; set; }
+
         [ForeignKey("MaND")]
         public virtual NguoiDung NguoiDung { get; set; }
 
         public virtual ICollection<ChiTietDonHang> ChiTietDonHangs { get; set; }
+            = new List<ChiTietDonHang>();
     }
 }

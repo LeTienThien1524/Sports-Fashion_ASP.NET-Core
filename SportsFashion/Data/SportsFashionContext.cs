@@ -20,19 +20,51 @@ namespace SportsFashion.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Cấu hình Khóa chính kép sử dụng Fluent API:
+            // ==========================
+            // Composite Key
+            // ==========================
 
-            // 1. ChiTietDonHang: Khóa kép (MaDH, MaSP, Size)
+            // ChiTietDonHang
             modelBuilder.Entity<ChiTietDonHang>()
-                .HasKey(ctdh => new { ctdh.MaDH, ctdh.MaSP, ctdh.Size });
+                .HasKey(ctdh => new
+                {
+                    ctdh.MaDH,
+                    ctdh.MaSP,
+                    ctdh.Size
+                });
 
-            // 2. ChiTietGioHang: Khóa kép (MaGH, MaSP, Size)
+            // ChiTietGioHang
             modelBuilder.Entity<ChiTietGioHang>()
-                .HasKey(ctgh => new { ctgh.MaGH, ctgh.MaSP, ctgh.Size });
+                .HasKey(ctgh => new
+                {
+                    ctgh.MaGH,
+                    ctgh.MaSP,
+                    ctgh.Size
+                });
 
-            // 3. ChiTietSanPham: Khóa kép (MaSP, Size)
+            // ChiTietSanPham
             modelBuilder.Entity<ChiTietSanPham>()
-                .HasKey(ctsp => new { ctsp.MaSP, ctsp.Size });
+                .HasKey(ctsp => new
+                {
+                    ctsp.MaSP,
+                    ctsp.Size
+                });
+
+            // ==========================
+            // Decimal Precision
+            // ==========================
+
+            modelBuilder.Entity<SanPham>()
+                .Property(sp => sp.Gia)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<DonHang>()
+                .Property(dh => dh.TongTien)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<ChiTietDonHang>()
+                .Property(ctdh => ctdh.GiaBan)
+                .HasPrecision(18, 2);
         }
     }
 }

@@ -1,71 +1,95 @@
 ﻿@model SportsFashion.Models.DonHang
 @{
-    ViewData["Title"] = "Chi tiết đơn hàng";
+    ViewData["Title"] = "Bảng kê chi tiết đơn hàng";
 
     string status = Model.TrangThai;
     string badgeClass = status switch
     {
+        "Chờ thanh toán" => "bg-info text-dark border border-info",
         "Chờ xử lý" => "bg-secondary text-white border border-light",
         "Đang giao" => "bg-warning text-dark border border-dark",
         "Đã giao" => "bg-success text-white border border-light",
         "Đã hủy" => "bg-danger text-white border border-light",
         _ => "bg-dark text-white border border-light"
     };
-    string statusText = status switch
+
+    // Tạo Icon tương ứng trực quan cho từng Phương thức thanh toán
+    string paymentIcon = Model.PhuongThucTT switch
     {
-        "Đã giao" => "Giao thành công",
-        _ => status
+        "COD" => "fa-solid fa-hand-holding-dollar text-warning",
+        "Bank" => "fa-solid fa-money-check-dollar text-primary",
+        "VNPay" => "fa-solid fa-wallet text-success",
+        _ => "fa-solid fa-credit-card"
     };
 }
 
 <div class="container mt-5 mb-5">
-    <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4 pb-3 border-bottom gap-3">
         <div>
-            <h3 class="fw-bold text-uppercase text-dark mb-1">Chi tiết đơn hàng</h3>
-            <span class="text-muted">Mã đơn: <span class="fw-bold text-primary">#@Model.MaDH</span></span>
+            <h3 class="fw-bold text-uppercase text-dark mb-1">Chi tiết hồ sơ đơn hàng</h3>
+            <span class="text-muted">Mã định danh hóa đơn: <span class="fw-bold text-primary">#@Model.MaDH</span></span>
         </div>
-        <div>
-            <a asp-controller="Profile" asp-action="Index" class="btn btn-outline-dark fw-bold me-2">
-                <i class="fa-solid fa-arrow-left me-2"></i> Quay lại
+        <div class="d-flex align-items-center gap-2">
+            <a asp-controller="Profile" asp-action="Index" asp-route-status="Tất cả" class="btn btn-outline-dark fw-bold rounded-3">
+                <i class="fa-solid fa-arrow-left me-2"></i> Trở về danh sách
             </a>
 
-            @* Nút Hủy đơn hàng chỉ hiện khi Chờ xử lý *@
-            @if (Model.TrangThai == "Chờ xử lý")
+            @* ĐỒNG BỘ LOGIC: Cho phép hủy đơn ở cả hai trạng thái chưa đóng gói giao vận chuyển *@
+            @if (Model.TrangThai == "Chờ xử lý" || Model.TrangThai == "Chờ thanh toán")
             {
-                <form asp-controller="Profile" asp-action="CancelOrder" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn hủy đơn hàng này?');">
-                    <input type="hidden" name="MaDH" value="@Model.MaDH" />
-                    <button type="submit" class="btn btn-danger fw-bold">
-                        <i class="fa-solid fa-ban me-2"></i> Hủy đơn hàng
+                <form asp-controller="Profile" asp-action="CancelOrder" method="post" class="d-inline" onsubmit="return confirm('Hệ thống sẽ thực hiện hoàn trả số lượng lại kho hàng. Bạn chắc chắn muốn hủy đơn hàng #@Model.MaDH chứ?');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="maDH" value="@Model.MaDH" />
+                    <button type="submit" class="btn btn-danger fw-bold rounded-3 shadow-sm">
+                        <i class="fa-solid fa-ban me-2"></i> Yêu cầu hủy đơn hàng
                     </button>
                 </form>
             }
         </div>
     </div>
 
-    <!-- Thông tin đơn hàng -->
     <div class="row">
         <div class="col-lg-12 mb-4">
-            <div class="card shadow-sm border-0 rounded-3">
-                <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
-                    <span><i class="fa-regular fa-calendar-days me-2"></i> Ngày đặt: @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</span>
-                    <span class="badge @badgeClass">@statusText</span>
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                <div class="card-header text-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background-color: #0f172a;">
+                    <span><i class="fa-regular fa-clock me-2 text-warning"></i> Thời gian thiết lập: @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</span>
+                    <span class="badge @badgeClass px-3 py-2 rounded-pill fw-bold fs-6 shadow-sm">@Model.TrangThai</span>
                 </div>
-                <div class="card-body p-4">
+                <div class="card-body p-4 bg-light bg-opacity-25">
                     <div class="row g-4">
-                        <div class="col-md-4 border-end">
-                            <h6 class="text-uppercase text-muted fw-bold small mb-3">Địa chỉ nhận hàng</h6>
-                            <p class="mb-1 fw-bold text-dark">@Model.TenNguoiNhan</p>
-                            <p class="mb-1 text-secondary">@Model.SoDienThoai</p>
-                            <p class="mb-0 text-secondary">@Model.DiaChiGiaoHang</p>
+                        <div class="col-md-4 border-md-end">
+                            <h6 class="text-uppercase text-muted fw-bold small mb-3"><i class="fa-solid fa-map-pin text-primary me-2"></i>Địa chỉ tiếp nhận hàng</h6>
+                            <p class="mb-1 fw-bold text-dark fs-6">@Model.TenNguoiNhan</p>
+                            <p class="mb-1 text-dark fw-medium"><i class="fa-solid fa-phone me-1 text-muted small"></i> @Model.SoDienThoai</p>
+                            <p class="mb-0 text-secondary small" style="line-height:1.5;">@Model.DiaChiGiaoHang</p>
                         </div>
-                        <div class="col-md-4 border-end">
-                            <h6 class="text-uppercase text-muted fw-bold small mb-3">Hình thức thanh toán</h6>
-                            <p class="mb-1 fw-bold text-dark">@Model.PhuongThucTT</p>
-                            <p class="mb-0 text-success"><i class="fa-solid fa-circle-check me-1"></i> Thanh toán khi nhận hàng (COD)</p>
+                        <div class="col-md-4 border-md-end">
+                            <h6 class="text-uppercase text-muted fw-bold small mb-3"><i class="@paymentIcon me-2"></i>Hình thức thanh toán</h6>
+                            <p class="mb-1 fw-bold text-dark">
+                                @(Model.PhuongThucTT == "COD" ? "Thanh toán tiền mặt khi nhận hàng (COD)" :
+                                  Model.PhuongThucTT == "Bank" ? "Chuyển khoản Ngân hàng nội địa" : "Cổng thanh toán trực tuyến VNPay")
+                            </p>
+                            @if (Model.NgayThanhToan.HasValue)
+                            {
+                                <p class="mb-0 text-success small fw-bold">
+                                    <i class="fa-solid fa-circle-check me-1"></i> Đã hoàn tất giao dịch lúc: @Model.NgayThanhToan.Value.ToString("dd/MM/yyyy HH:mm")
+                                </p>
+                                @if (!string.IsNullOrEmpty(Model.MaGiaoDich))
+                                {
+                                    <small class="text-muted d-block mt-1">Mã tham chiếu GD: @Model.MaGiaoDich</small>
+                                }
+                            }
+                            else
+                            {
+                                <p class="mb-0 text-secondary small fw-medium">
+                                    <i class="fa-solid fa-circle-info me-1 text-warning"></i> Trạng thái tiền: Chờ đối soát thu hộ / cổng xử lý
+                                </p>
+                            }
                         </div>
                         <div class="col-md-4">
-                            <h6 class="text-uppercase text-muted fw-bold small mb-3">Tổng giá trị đơn hàng</h6>
-                            <h3 class="text-danger fw-bold mb-0">@Model.TongTien.ToString("#,##0") đ</h3>
+                            <h6 class="text-uppercase text-muted fw-bold small mb-2"><i class="fa-solid fa-wallet text-danger me-2"></i>Tổng chi phí thanh toán</h6>
+                            <h3 class="text-danger fw-extrabold mb-1">@Model.TongTien.ToString("#,##0") đ</h3>
+                            <small class="text-success fw-bold"><i class="fa-solid fa-truck-ramp-box me-1"></i> Hệ thống miễn phí vận chuyển 0đ</small>
                         </div>
                     </div>
                 </div>
@@ -73,19 +97,19 @@
         </div>
 
         <div class="col-lg-12">
-            <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
                 <div class="card-header bg-white py-3 border-bottom">
-                    <h5 class="mb-0 fw-bold text-dark">Sản phẩm đã mua</h5>
+                    <h5 class="mb-0 fw-bold text-dark"><i class="fa-solid fa-boxes-stacked me-2 text-warning"></i>Danh mục sản phẩm trong kiện đơn</h5>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="bg-light text-uppercase text-secondary small">
+                        <thead class="table-light text-uppercase text-secondary small fw-bold">
                             <tr>
-                                <th class="py-3 ps-4">Sản phẩm</th>
-                                <th class="py-3 text-center">Size</th>
-                                <th class="py-3 text-end">Đơn giá</th>
-                                <th class="py-3 text-center">Số lượng</th>
-                                <th class="py-3 text-end pe-4">Thành tiền</th>
+                                <th class="py-3 ps-4">Thông tin sản phẩm</th>
+                                <th class="py-3 text-center" style="width: 100px;">Kích thước</th>
+                                <th class="py-3 text-end" style="width: 150px;">Đơn giá gốc</th>
+                                <th class="py-3 text-center" style="width: 120px;">Số lượng mua</th>
+                                <th class="py-3 text-end pe-4" style="width: 180px;">Thành tiền</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -94,24 +118,26 @@
                                 <tr>
                                     <td class="ps-4 py-3">
                                         <div class="d-flex align-items-center">
-                                            <img src="~/images/@item.SanPham?.HinhAnh" class="rounded border me-3" width="60" height="60" style="object-fit: cover;" onerror="this.src='/images/no-image.jpg'" />
+                                            <img src="~/image/@item.SanPham?.HinhAnh" class="rounded border me-3 shadow-sm" width="60" height="60" style="object-fit: cover;" onerror="this.src='/image/no-image.jpg'" />
                                             <div>
-                                                <span class="fw-bold text-dark d-block">@item.SanPham?.TenSP</span>
-                                                <small class="text-muted">Mã SP: @item.MaSP</small>
+                                                <span class="fw-bold text-dark d-block text-truncate" style="max-width:350px;">@item.SanPham?.TenSP</span>
+                                                <small class="text-muted d-block">Mã SP: @item.MaSP</small>
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="text-center"><span class="badge bg-light text-dark border">@item.Size</span></td>
-                                    <td class="text-end text-secondary">@item.GiaBan.ToString("#,##0") đ</td>
-                                    <td class="text-center fw-bold">x @item.SoLuong</td>
-                                    <td class="text-end pe-4 fw-bold text-dark">@((item.GiaBan * item.SoLuong).ToString("#,##0")) đ</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-light text-dark border px-3 py-2 fw-bold rounded-3">Size @item.Size</span>
+                                    </td>
+                                    <td class="text-end text-secondary fw-semibold">@item.GiaBan.ToString("#,##0") đ</td>
+                                    <td class="text-center fw-extrabold text-dark">@item.SoLuong</td>
+                                    <td class="text-end pe-4 fw-bold text-danger">@((item.GiaBan * item.SoLuong).ToString("#,##0")) đ</td>
                                 </tr>
                             }
                         </tbody>
                     </table>
                 </div>
-                <div class="card-footer bg-light p-3 text-center">
-                    <small class="text-muted">Cảm ơn bạn đã tin tưởng và mua sắm tại Sports Fashion!</small>
+                <div class="card-footer bg-white p-3 text-center border-top">
+                    <small class="text-muted fw-medium">Cảm ơn bạn đã lựa chọn tin tưởng sản phẩm trang phục thi đấu của Sports Fashion!</small>
                 </div>
             </div>
         </div>

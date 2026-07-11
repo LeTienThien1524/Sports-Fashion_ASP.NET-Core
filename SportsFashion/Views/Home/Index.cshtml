@@ -1,19 +1,16 @@
 ﻿@model IEnumerable<SportsFashion.Models.SanPham>
 
 @{
-    ViewData["Title"] = "Trang chủ";
+    ViewData["Title"] = "Trang chủ Shop";
     var currentCategory = ViewBag.CurrentCategory as string;
     var danhMucs = ViewBag.DanhMucs as List<SportsFashion.Models.DanhMuc>;
-
-    var minPrice = ViewData["minPrice"] as string ?? Context.Request.Query["minPrice"].ToString();
-    var maxPrice = ViewData["maxPrice"] as string ?? Context.Request.Query["maxPrice"].ToString();
+    var currentSort = ViewBag.CurrentSort as string;
 }
 
 <div class="container mt-4 mb-5">
     <div class="row">
         <div class="col-lg-3 mb-4">
-
-            <div class="card shadow border-0 rounded-3 overflow-hidden mb-4">
+            <div class="card shadow-sm border-0 rounded-3 overflow-hidden mb-4">
                 <div class="card-header text-white text-uppercase fw-bold py-3" style="background-color: #0f172a;">
                     <i class="fa-solid fa-bars me-2 text-warning"></i> Danh Mục
                 </div>
@@ -51,6 +48,8 @@
                                             @foreach (var child in childCats)
                                             {
                                                 <a asp-action="Index" asp-route-categoryId="@child.MaDM"
+                                                   asp-route-searchString="@ViewBag.CurrentSearch"
+                                                   asp-route-sortOrder="@currentSort"
                                                    class="list-group-item list-group-item-action ps-5 border-0 small @(currentCategory == child.MaDM ? "text-warning fw-bold bg-white" : "text-secondary")"
                                                    style="@(currentCategory == child.MaDM ? "border-left: 4px solid #f59e0b !important;" : "")">
                                                     <i class="fa-solid fa-angle-right me-1 @(currentCategory == child.MaDM ? "text-warning" : "text-muted")"></i> @child.TenDM
@@ -65,25 +64,26 @@
                 </div>
             </div>
 
-            <div class="card shadow border-0 rounded-3 overflow-hidden">
+            <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
                 <div class="card-header text-white text-uppercase fw-bold py-3" style="background-color: #0f172a;">
-                    <i class="fa-solid fa-filter me-2 text-warning"></i> Lọc Giá
+                    <i class="fa-solid fa-filter me-2 text-warning"></i> Lọc Giá Bán
                 </div>
                 <div class="card-body bg-light">
                     <form asp-action="Index" method="get">
-                        <input type="hidden" name="searchString" value="@ViewBag.CurrentFilter" />
+                        <input type="hidden" name="searchString" value="@ViewBag.CurrentSearch" />
                         <input type="hidden" name="categoryId" value="@ViewBag.CurrentCategory" />
+                        <input type="hidden" name="sortOrder" value="@currentSort" />
 
                         <div class="mb-3">
                             <label class="form-label small fw-bold text-secondary">Khoảng giá (VNĐ):</label>
-                            <div class="d-flex align-items-center mb-2">
-                                <input type="number" name="minPrice" class="form-control form-control-sm border-0" placeholder="Từ" value="@minPrice">
-                                <span class="mx-2 text-muted">-</span>
-                                <input type="number" name="maxPrice" class="form-control form-control-sm border-0" placeholder="Đến" value="@maxPrice">
+                            <div class="d-flex align-items-center gap-1 mb-2">
+                                <input type="number" name="minPrice" class="form-control form-control-sm border-0 shadow-sm" placeholder="Từ" value="@ViewBag.CurrentMinPrice">
+                                <span class="text-muted">-</span>
+                                <input type="number" name="maxPrice" class="form-control form-control-sm border-0 shadow-sm" placeholder="Đến" value="@ViewBag.CurrentMaxPrice">
                             </div>
                         </div>
                         <div class="d-grid">
-                            <button type="submit" class="btn btn-warning btn-sm fw-bold text-dark shadow-sm">Áp dụng</button>
+                            <button type="submit" class="btn btn-warning btn-sm fw-bold text-dark shadow-sm">Áp dụng lọc</button>
                         </div>
                     </form>
                 </div>
@@ -91,35 +91,62 @@
         </div>
 
         <div class="col-lg-9">
-            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
-                <h4 class="text-uppercase fw-bold text-dark mb-0"><i class="fa-solid fa-layer-group text-warning me-2"></i> Sản Phẩm</h4>
-                <span class="badge bg-light text-dark border">@ViewBag.TotalItems kết quả</span>
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom gap-2">
+                <h4 class="text-uppercase fw-bold text-dark mb-0">
+                    <i class="fa-solid fa-layer-group text-warning me-2"></i> Hệ thống sản phẩm
+                </h4>
+
+                <div class="d-flex align-items-center gap-3">
+                    <form asp-action="Index" method="get" class="d-flex align-items-center gap-2">
+                        <input type="hidden" name="searchString" value="@ViewBag.CurrentSearch" />
+                        <input type="hidden" name="categoryId" value="@ViewBag.CurrentCategory" />
+                        <input type="hidden" name="minPrice" value="@ViewBag.CurrentMinPrice" />
+                        <input type="hidden" name="maxPrice" value="@ViewBag.CurrentMaxPrice" />
+
+                        <select name="sortOrder" class="form-select form-select-sm border-secondary shadow-sm" onchange="this.form.submit()">
+                            <option value="" selected="@(string.IsNullOrEmpty(currentSort))">Sắp xếp mặc định</option>
+                            <option value="price_asc" selected="@(currentSort == "price_asc")">Giá tăng dần</option>
+                            <option value="price_desc" selected="@(currentSort == "price_desc")">Giá giảm dần</option>
+                            <option value="name_asc" selected="@(currentSort == "name_asc")">Tên từ A -> Z</option>
+                            <option value="name_desc" selected="@(currentSort == "name_desc")">Tên từ Z -> A</option>
+                        </select>
+                    </form>
+                    <span class="badge bg-dark text-white px-3 py-2 rounded-pill fs-6">@ViewBag.TotalItems kết quả</span>
+                </div>
             </div>
 
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                @if (Model.Count() > 0)
+                @if (Model != null && Model.Any())
                 {
                     foreach (var item in Model)
                     {
                         <div class="col">
-                            <div class="card h-100 shadow-sm border-0 position-relative" style="transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
-                                <div class="position-relative p-3 bg-white text-center" style="height: 240px; display: flex; align-items: center; justify-content: center;">
+                            <div class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden position-relative"
+                                 style="transition: all 0.3s ease;"
+                                 onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.1)';"
+                                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+
+                                <div class="p-3 bg-white text-center d-flex align-items-center justify-content-center" style="height: 240px;">
                                     <a asp-action="Details" asp-route-id="@item.MaSP">
                                         <img src="~/image/@item.HinhAnh" class="card-img-top" alt="@item.TenSP"
-                                             style="max-height: 200px; max-width: 100%; object-fit: contain;"
-                                             onerror="this.onerror=null;this.src='/images/no-image.jpg';">
+                                             style="max-height: 210px; max-width: 100%; object-fit: contain;"
+                                             onerror="this.onerror=null;this.src='/image/no-image.jpg';">
                                     </a>
                                 </div>
 
-                                <div class="card-body d-flex flex-column border-top bg-light bg-opacity-10">
-                                    <small class="text-muted text-uppercase mb-1" style="font-size: 0.75rem;">@item.DanhMuc?.TenDM</small>
+                                <div class="card-body d-flex flex-column border-top bg-light bg-opacity-25 p-3">
+                                    <small class="text-primary text-uppercase fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">
+                                        @item.DanhMuc?.TenDM
+                                    </small>
                                     <h6 class="card-title text-truncate mb-2">
-                                        <a asp-action="Details" asp-route-id="@item.MaSP" class="text-decoration-none fw-bold text-dark hover-text-warning">@item.TenSP</a>
+                                        <a asp-action="Details" asp-route-id="@item.MaSP" class="text-decoration-none fw-bold text-dark text-hover-warning">
+                                            @item.TenSP
+                                        </a>
                                     </h6>
 
-                                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                                    <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
                                         <span class="fw-bold fs-5 text-danger">@item.Gia.ToString("#,##0") đ</span>
-                                        <a asp-action="Details" asp-route-id="@item.MaSP" class="btn btn-sm btn-outline-primary rounded-circle shadow-sm" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">
+                                        <a asp-action="Details" asp-route-id="@item.MaSP" class="btn btn-sm btn-outline-dark rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
                                             <i class="fa-solid fa-arrow-right"></i>
                                         </a>
                                     </div>
@@ -133,9 +160,9 @@
                     <div class="col-12">
                         <div class="alert alert-light text-center py-5 shadow-sm border rounded-3">
                             <i class="fa-solid fa-box-open fa-4x mb-3 text-secondary opacity-50"></i>
-                            <h4 class="text-muted">Không tìm thấy sản phẩm nào!</h4>
-                            <p class="mb-3 text-secondary">Hãy thử thay đổi bộ lọc hoặc tìm kiếm từ khóa khác.</p>
-                            <a asp-action="Index" class="btn btn-primary mt-2 px-4 rounded-pill">Xem tất cả</a>
+                            <h4 class="text-muted fw-bold">Không tìm thấy sản phẩm phù hợp!</h4>
+                            <p class="mb-3 text-secondary">Vui lòng điều chỉnh lại thanh tìm kiếm hoặc khoảng giá lọc.</p>
+                            <a asp-action="Index" class="btn btn-dark px-4 rounded-pill">Reset bộ lọc</a>
                         </div>
                     </div>
                 }
@@ -148,10 +175,11 @@
                         <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
                             <a class="page-link shadow-sm border-0 mx-1 rounded text-dark" asp-action="Index"
                                asp-route-page="@(ViewBag.CurrentPage - 1)"
-                               asp-route-searchString="@ViewBag.CurrentFilter"
+                               asp-route-searchString="@ViewBag.CurrentSearch"
                                asp-route-categoryId="@ViewBag.CurrentCategory"
-                               asp-route-minPrice="@minPrice"
-                               asp-route-maxPrice="@maxPrice">
+                               asp-route-minPrice="@ViewBag.CurrentMinPrice"
+                               asp-route-maxPrice="@ViewBag.CurrentMaxPrice"
+                               asp-route-sortOrder="@currentSort">
                                 <i class="fa-solid fa-chevron-left"></i>
                             </a>
                         </li>
@@ -160,22 +188,23 @@
                         {
                             <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
                                 <a class="page-link shadow-sm border-0 mx-1 rounded @(ViewBag.CurrentPage == i ? "bg-dark text-white border-dark" : "text-dark")"
-                                   asp-action="Index"
-                                   asp-route-page="@i"
-                                   asp-route-searchString="@ViewBag.CurrentFilter"
+                                   asp-action="Index" asp-route-page="@i"
+                                   asp-route-searchString="@ViewBag.CurrentSearch"
                                    asp-route-categoryId="@ViewBag.CurrentCategory"
-                                   asp-route-minPrice="@minPrice"
-                                   asp-route-maxPrice="@maxPrice">@i</a>
+                                   asp-route-minPrice="@ViewBag.CurrentMinPrice"
+                                   asp-route-maxPrice="@ViewBag.CurrentMaxPrice"
+                                   asp-route-sortOrder="@currentSort">@i</a>
                             </li>
                         }
 
                         <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
                             <a class="page-link shadow-sm border-0 mx-1 rounded text-dark" asp-action="Index"
                                asp-route-page="@(ViewBag.CurrentPage + 1)"
-                               asp-route-searchString="@ViewBag.CurrentFilter"
+                               asp-route-searchString="@ViewBag.CurrentSearch"
                                asp-route-categoryId="@ViewBag.CurrentCategory"
-                               asp-route-minPrice="@minPrice"
-                               asp-route-maxPrice="@maxPrice">
+                               asp-route-minPrice="@ViewBag.CurrentMinPrice"
+                               asp-route-maxPrice="@ViewBag.CurrentMaxPrice"
+                               asp-route-sortOrder="@currentSort">
                                 <i class="fa-solid fa-chevron-right"></i>
                             </a>
                         </li>

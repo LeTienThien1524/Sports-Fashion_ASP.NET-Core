@@ -1,90 +1,219 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SportsFashion.Data;
 using SportsFashion.Models;
-using Microsoft.AspNetCore.Http;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
+using System.Security.Claims;
 
-public class AccountController : Controller
+namespace SportsFashion.Controllers
 {
-    private readonly SportsFashionContext _context;
-
-    public AccountController(SportsFashionContext context)
+    public class AccountController : Controller
     {
-        _context = context;
-    }
+        private readonly SportsFashionContext _context;
+        private readonly PasswordHasher<NguoiDung> _passwordHasher;
 
-    // GET: Đăng ký
-    public IActionResult Register()
-    {
-        return View();
-    }
-
-    // POST: Đăng ký
-    [HttpPost]
-    public IActionResult Register(NguoiDung user)
-    {
-        ModelState.Remove("DonHangs");
-        ModelState.Remove("DonHang");
-
-        if (ModelState.IsValid)
+        public AccountController(SportsFashionContext context)
         {
-            var check = _context.NguoiDungs.FirstOrDefault(s => s.Email == user.Email);
-            if (check == null)
-            {
-                user.Quyen = "Khách hàng";
-                _context.NguoiDungs.Add(user);
-                _context.SaveChanges();
-
-                TempData["Success"] = "Đăng ký thành công! Vui lòng đăng nhập.";
-                return RedirectToAction("Login");
-            }
-            else
-            {
-                ViewBag.Error = "Email này đã tồn tại, vui lòng chọn email khác.";
-                return View(user);
-            }
+            _context = context;
+            _passwordHasher = new PasswordHasher<NguoiDung>();
         }
 
-        ViewBag.Error = "Đăng ký thất bại. Vui lòng kiểm tra lại thông tin.";
-        return View(user);
-    }
+        #region Register
 
-    // GET: Đăng nhập
-    public IActionResult Login()
-    {
-        return View();
-    }
-
-    // POST: Đăng nhập
-    [HttpPost]
-    public IActionResult Login(string email, string password)
-    {
-        var user = _context.NguoiDungs.FirstOrDefault(s => s.Email == email && s.MatKhau == password);
-        if (user != null)
+        [HttpGet]
+        public IActionResult Register()
         {
-            HttpContext.Session.SetString("Email", user.Email);
-            HttpContext.Session.SetInt32("MaND", user.MaND);
-            HttpContext.Session.SetString("TenND", user.TenND);
-            HttpContext.Session.SetString("Quyen", user.Quyen);
+            if (User.Identity!.IsAuthenticated)
+                return RedirectToAction("Index", "Home");
 
-            if (user.Quyen == "Admin") return RedirectToAction("Index", "Admin");
-            return RedirectToAction("Index", "Home");
-        }
-        else
-        {
-            ViewBag.Error = "Sai thông tin đăng nhập";
             return View();
         }
 
-        HttpContext.Session.SetInt32("MaND", user.MaND);
-        return RedirectToAction("Index", "Home");
-    }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(NguoiDung model)
+        {
+            ModelState.Remove(nameof(model.DonHangs));
+            ModelState.Remove(nameof(model.Quyen));
 
-    public IActionResult Logout()
-    {
-        HttpContext.Session.Clear();
-        return RedirectToAction("Login");
+            if (!ModelState.IsValid)
+                return View(model);
+
+            bool emailExists = await _context.NguoiDungs
+                .AnyAsync(x => x.Email == model.Email);
+
+            if (emailExists)
+            {
+                ModelState.AddModelError("Email", "Email này đã được đăng ký trong hệ thống.");
+                return View(model);
+            }
+
+            model.Quyen = "Khách hàng";
+            model.MatKhau = _passwordHasher.HashPassword(model, model.MatKhau);
+
+            _context.NguoiDungs.Add(model);
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Đăng ký tài khoản thành công! Vui lòng đăng nhập.";
+            return RedirectToAction(nameof(Login));
+        }
+
+        #endregion
+
+        #region Login
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            if (User.Identity!.IsAuthenticated)
+                return RedirectToAction("Index", "Home");
+
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(string email, string password)
+        {
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            {
+                ViewBag.Error = "Vui lòng điền đầy đủ Email và Mật khẩu.";
+                return View();
+            }
+
+            var user = await _context.NguoiDungs
+                .FirstOrDefaultAsync(x => x.Email == email);
+
+            if (user == null)
+            {
+                ViewBag.Error = "Tài khoản Email hoặc mật khẩu không chính xác.";
+                return View();
+            }
+
+            var verifyResult = _passwordHasher.VerifyHashedPassword(
+                user,
+                user.MatKhau,
+                password);
+
+            if (verifyResult == PasswordVerificationResult.Failed)
+            {
+                ViewBag.Error = "Tài khoản Email hoặc mật khẩu không chính xác.";
+                return View();
+            }
+
+            await SignInUser(user);
+
+            if (user.Quyen == "Admin")
+                return RedirectToAction("Index", "Admin");
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        #endregion
+
+        #region Logout
+
+        public async Task<IActionResult> Logout()
+        {
+            HttpContext.Session.Clear();
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToAction(nameof(Login));
+        }
+
+        #endregion
+
+        #region Google Login
+
+        public IActionResult GoogleLogin()
+        {
+            var properties = new AuthenticationProperties
+            {
+                RedirectUri = Url.Action(nameof(GoogleResponse))
+            };
+
+            return Challenge(properties, GoogleDefaults.AuthenticationScheme);
+        }
+
+        public async Task<IActionResult> GoogleResponse()
+        {
+            var authenticateResult = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+
+            if (!authenticateResult.Succeeded || authenticateResult.Principal == null)
+            {
+                TempData["Error"] = "Đăng nhập bằng tài khoản Google thất bại.";
+                return RedirectToAction(nameof(Login));
+            }
+
+            var email = authenticateResult.Principal.FindFirstValue(ClaimTypes.Email);
+            var name = authenticateResult.Principal.FindFirstValue(ClaimTypes.Name);
+
+            if (string.IsNullOrEmpty(email))
+            {
+                TempData["Error"] = "Hệ thống không thể lấy thông tin Email từ tài khoản Google của bạn.";
+                return RedirectToAction(nameof(Login));
+            }
+
+            var user = await _context.NguoiDungs
+                .FirstOrDefaultAsync(x => x.Email == email);
+
+            if (user == null)
+            {
+                user = new NguoiDung
+                {
+                    TenND = name ?? email,
+                    Email = email,
+                    MatKhau = Guid.NewGuid().ToString(),
+                    Quyen = "Khách hàng"
+                };
+
+                _context.NguoiDungs.Add(user);
+                await _context.SaveChangesAsync();
+            }
+
+            await SignInUser(user);
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        #endregion
+
+        #region Helper
+
+        private async Task SignInUser(NguoiDung user)
+        {
+            HttpContext.Session.SetInt32("MaND", user.MaND);
+            HttpContext.Session.SetString("TenND", user.TenND);
+            HttpContext.Session.SetString("Email", user.Email);
+            HttpContext.Session.SetString("Quyen", user.Quyen);
+
+            // =======================================================================
+            // ĐÃ BỔ SUNG: Tự động đếm số dòng (mặt hàng khác nhau) đang chờ đặt trong DB
+            // =======================================================================
+            var dbCartCount = await _context.GioHangs
+                .Where(x => x.MaND == user.MaND && x.TrangThai == "Chưa đặt hàng")
+                .SelectMany(x => x.ChiTietGioHangs)
+                .CountAsync();
+
+            HttpContext.Session.SetInt32("CartCount", dbCartCount);
+            // =======================================================================
+
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, user.MaND.ToString()),
+                new Claim(ClaimTypes.Name, user.TenND),
+                new Claim(ClaimTypes.Email, user.Email),
+                new Claim(ClaimTypes.Role, user.Quyen)
+            };
+
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+        }
+
+        #endregion
     }
 }

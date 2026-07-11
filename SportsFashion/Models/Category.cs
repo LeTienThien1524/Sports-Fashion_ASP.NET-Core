@@ -18,5 +18,6 @@ namespace SportsFashion.Models
         public string? MaDMCha { get; set; }
 
         public virtual ICollection<SanPham> SanPhams { get; set; }
+            = new List<SanPham>();
     }
 }

@@ -4,183 +4,166 @@ using SportsFashion.Data;
 using SportsFashion.Models;
 using System.Text.Json;
 
-public class CartController : Controller
+namespace SportsFashion.Controllers
 {
-    private readonly SportsFashionContext _context;
-
-    public CartController(SportsFashionContext context)
+    public class CartController : Controller
     {
-        _context = context;
-    }
+        private readonly SportsFashionContext _context;
 
-    private List<CartItem> GetCart()
-    {
-        int? maND = HttpContext.Session.GetInt32("MaND");
-        List<CartItem> sessionCart = new List<CartItem>();
-
-        var session = HttpContext.Session.GetString("GioHang");
-        if (session != null)
-            sessionCart = JsonSerializer.Deserialize<List<CartItem>>(session) ?? new List<CartItem>();
-
-        if (maND.HasValue)
+        public CartController(SportsFashionContext context)
         {
-            var ghDB = _context.GioHangs
-                .Include(g => g.ChiTietGioHangs)
-                .ThenInclude(ct => ct.SanPham)
-                .FirstOrDefault(g => g.MaND == maND.Value && g.TrangThai == "Chờ xử lý");
-
-            if (sessionCart.Count > 0)
-            {
-                if (ghDB == null)
-                {
-                    ghDB = new GioHang
-                    {
-                        MaGH = "GH" + DateTime.Now.Ticks,
-                        MaND = maND.Value,
-                        TrangThai = "Chờ xử lý",
-                        ChiTietGioHangs = new List<ChiTietGioHang>()
-                    };
-                    _context.GioHangs.Add(ghDB);
-                }
-
-                foreach (var item in sessionCart)
-                {
-                    var existingItem = ghDB.ChiTietGioHangs
-                        .FirstOrDefault(ct => ct.MaSP == item.MaSP && ct.Size == item.Size);
-
-                    if (existingItem != null)
-                    {
-                        existingItem.SoLuong += item.SoLuong;
-                    }
-                    else
-                    {
-                        ghDB.ChiTietGioHangs.Add(new ChiTietGioHang
-                        {
-                            MaGH = ghDB.MaGH,
-                            MaSP = item.MaSP,
-                            Size = item.Size,
-                            SoLuong = item.SoLuong
-                        });
-                    }
-                }
-
-                _context.SaveChanges();
-                HttpContext.Session.Remove("GioHang");
-            }
-
-            if (ghDB != null)
-            {
-                ghDB = _context.GioHangs
-                    .Include(g => g.ChiTietGioHangs)
-                    .ThenInclude(ct => ct.SanPham)
-                    .FirstOrDefault(g => g.MaGH == ghDB.MaGH);
-
-                if (ghDB != null)
-                {
-                    sessionCart = ghDB.ChiTietGioHangs.Select(ct => new CartItem
-                    {
-                        MaSP = ct.MaSP,
-                        TenSP = ct.SanPham?.TenSP ?? "Sản phẩm đã bị xóa",
-                        HinhAnh = ct.SanPham?.HinhAnh ?? "no-image.jpg",
-                        Gia = ct.SanPham?.Gia ?? 0,
-                        Size = ct.Size,
-                        SoLuong = ct.SoLuong
-                    }).ToList();
-                }
-            }
+            _context = context;
         }
 
-        int uniqueProductCount = sessionCart.Count;
-        HttpContext.Session.SetInt32("CartCount", uniqueProductCount);
+        #region Tầng Hàm Bổ Trợ (Helpers)
 
-        return sessionCart;
-    }
+        private int? CurrentUserId => HttpContext.Session.GetInt32("MaND");
 
-    private void SaveCart(List<CartItem> cart)
-    {
-        int? maND = HttpContext.Session.GetInt32("MaND");
-
-        if (maND.HasValue)
+        private List<CartItem> GetSessionCart()
         {
-            var gh = _context.GioHangs
-                .Include(g => g.ChiTietGioHangs)
-                .FirstOrDefault(g => g.MaND == maND.Value && g.TrangThai == "Chờ xử lý");
-
-            if (gh == null)
+            var json = HttpContext.Session.GetString("GioHang");
+            if (string.IsNullOrEmpty(json))
             {
-                gh = new GioHang
-                {
-                    MaGH = "GH" + DateTime.Now.Ticks,
-                    MaND = maND.Value,
-                    TrangThai = "Chờ xử lý"
-                };
-                _context.GioHangs.Add(gh);
+                return new List<CartItem>();
             }
-
-            if (gh.ChiTietGioHangs != null)
-                _context.ChiTietGioHangs.RemoveRange(gh.ChiTietGioHangs);
-
-            if (cart.Count > 0)
-            {
-                gh.ChiTietGioHangs = cart.Select(c => new ChiTietGioHang
-                {
-                    MaGH = gh.MaGH,
-                    MaSP = c.MaSP,
-                    Size = c.Size,
-                    SoLuong = c.SoLuong
-                }).ToList();
-            }
-            else
-            {
-                gh.ChiTietGioHangs = new List<ChiTietGioHang>();
-            }
-
-            _context.SaveChanges();
-            HttpContext.Session.Remove("GioHang");
+            return JsonSerializer.Deserialize<List<CartItem>>(json) ?? new List<CartItem>();
         }
-        else
+
+        private void SaveSessionCart(List<CartItem> cart)
         {
             HttpContext.Session.SetString("GioHang", JsonSerializer.Serialize(cart));
+
+            // ĐÃ CHỈNH SỬA: Đếm số lượng sản phẩm khác nhau (Số dòng sản phẩm) thay vì cộng dồn số lượng
+            HttpContext.Session.SetInt32("CartCount", cart.Count);
         }
 
-        int uniqueProductCount = cart.Count;
-        HttpContext.Session.SetInt32("CartCount", uniqueProductCount);
-    }
-
-    public IActionResult Index()
-    {
-        return View(GetCart());
-    }
-
-    [HttpPost]
-    public IActionResult AddToCart(string maSP, string size, int soLuong, string returnUrl)
-    {
-        var cart = GetCart();
-        var item = cart.FirstOrDefault(p => p.MaSP == maSP && p.Size == size);
-
-        string tenSP = "";
-        string message = null;
-
-        if (item != null)
+        private async Task<List<CartItem>> GetDatabaseCart(int maND)
         {
-            item.SoLuong += soLuong;
-            tenSP = item.TenSP;
+            var gioHang = await _context.GioHangs
+                .Include(x => x.ChiTietGioHangs)
+                .ThenInclude(x => x.SanPham)
+                .FirstOrDefaultAsync(x => x.MaND == maND && x.TrangThai == "Chưa đặt hàng");
 
-            if (item.SoLuong <= 0)
+            if (gioHang == null)
             {
-                cart.Remove(item);
+                return new List<CartItem>();
+            }
+
+            return gioHang.ChiTietGioHangs
+                .Select(x => new CartItem
+                {
+                    MaSP = x.MaSP,
+                    TenSP = x.SanPham.TenSP,
+                    HinhAnh = x.SanPham.HinhAnh,
+                    Gia = x.SanPham.Gia,
+                    Size = x.Size,
+                    SoLuong = x.SoLuong
+                }).ToList();
+        }
+
+        private async Task SaveDatabaseCart(int maND, List<CartItem> cart)
+        {
+            var gioHang = await _context.GioHangs
+                .Include(x => x.ChiTietGioHangs)
+                .FirstOrDefaultAsync(x => x.MaND == maND && x.TrangThai == "Chưa đặt hàng");
+
+            if (gioHang == null)
+            {
+                gioHang = new GioHang
+                {
+                    MaGH = $"GH{DateTime.Now.Ticks}",
+                    MaND = maND,
+                    TrangThai = "Chưa đặt hàng",
+                    NgayTao = DateTime.Now
+                };
+                _context.GioHangs.Add(gioHang);
+                await _context.SaveChangesAsync();
+            }
+
+            var oldItems = await _context.ChiTietGioHangs
+                .Where(x => x.MaGH == gioHang.MaGH)
+                .ToListAsync();
+
+            _context.ChiTietGioHangs.RemoveRange(oldItems);
+            await _context.SaveChangesAsync();
+
+            var newItems = cart.Select(x => new ChiTietGioHang
+            {
+                MaGH = gioHang.MaGH,
+                MaSP = x.MaSP,
+                Size = x.Size,
+                SoLuong = x.SoLuong
+            });
+
+            await _context.ChiTietGioHangs.AddRangeAsync(newItems);
+            await _context.SaveChangesAsync();
+
+            // ĐÃ CHỈNH SỬA: Đếm số lượng sản phẩm khác nhau (Số dòng sản phẩm) thay vì cộng dồn số lượng
+            HttpContext.Session.SetInt32("CartCount", cart.Count);
+        }
+
+        private async Task<List<CartItem>> GetCart()
+        {
+            if (CurrentUserId.HasValue)
+            {
+                return await GetDatabaseCart(CurrentUserId.Value);
+            }
+            return GetSessionCart();
+        }
+
+        private async Task SaveCart(List<CartItem> cart)
+        {
+            if (CurrentUserId.HasValue)
+            {
+                await SaveDatabaseCart(CurrentUserId.Value, cart);
             }
             else
             {
-                message = $"Đã cập nhật số lượng sản phẩm **{tenSP} ({size})** lên **{item.SoLuong}** thành công! ✨";
+                SaveSessionCart(cart);
             }
         }
-        else if (soLuong > 0)
+
+        #endregion
+
+        #region Các Action Nghiệp Vụ Giỏ Hàng
+
+        public async Task<IActionResult> Index()
         {
-            var product = _context.SanPhams.Find(maSP);
-            if (product != null)
+            var cart = await GetCart();
+            return View(cart);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddToCart(string maSP, string size, int soLuong = 1)
+        {
+            var product = await _context.SanPhams.FirstOrDefaultAsync(x => x.MaSP == maSP);
+            if (product == null)
             {
-                tenSP = product.TenSP;
+                TempData["Error"] = "Sản phẩm không tồn tại trên hệ thống.";
+                return RedirectToAction("Index", "Home");
+            }
+
+            var stock = await _context.ChiTietSanPhams
+                .FirstOrDefaultAsync(x => x.MaSP == maSP && x.Size == size);
+
+            if (stock == null)
+            {
+                TempData["Error"] = "Kích cỡ sản phẩm hiện tại không còn tồn tại.";
+                return RedirectToAction("Details", "Home", new { id = maSP });
+            }
+
+            var cart = await GetCart();
+            var item = cart.FirstOrDefault(x => x.MaSP == maSP && x.Size == size);
+
+            if (item == null)
+            {
+                if (soLuong > stock.SoLuong)
+                {
+                    TempData["Error"] = $"Số lượng yêu cầu vượt quá tồn kho. Chỉ còn {stock.SoLuong} sản phẩm.";
+                    return RedirectToAction("Details", "Home", new { id = maSP });
+                }
+
                 cart.Add(new CartItem
                 {
                     MaSP = product.MaSP,
@@ -190,149 +173,219 @@ public class CartController : Controller
                     Size = size,
                     SoLuong = soLuong
                 });
-                message = $"Đã thêm sản phẩm **{tenSP} ({size})** vào giỏ hàng thành công!";
+            }
+            else
+            {
+                if (item.SoLuong + soLuong > stock.SoLuong)
+                {
+                    TempData["Error"] = $"Số lượng sản phẩm trong giỏ kết hợp vượt quá kho hàng (Tối đa: {stock.SoLuong}).";
+                    return RedirectToAction(nameof(Index));
+                }
+                item.SoLuong += soLuong;
+            }
+
+            await SaveCart(cart);
+            TempData["Success"] = "Đã thêm sản phẩm vào giỏ hàng thành công.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateQuantity(string maSP, string size, int soLuong)
+        {
+            try
+            {
+                var cart = await GetCart();
+                var item = cart.FirstOrDefault(x => x.MaSP == maSP && x.Size == size);
+
+                if (item == null)
+                {
+                    return Json(new { success = false, message = "Không tìm thấy mặt hàng trong giỏ hàng." });
+                }
+
+                var stock = await _context.ChiTietSanPhams
+                    .FirstOrDefaultAsync(x => x.MaSP == maSP && x.Size == size);
+
+                if (stock == null)
+                {
+                    return Json(new { success = false, message = "Dữ liệu phân loại kích cỡ không hợp lệ." });
+                }
+
+                if (soLuong <= 0)
+                {
+                    cart.Remove(item);
+                }
+                else
+                {
+                    if (soLuong > stock.SoLuong)
+                    {
+                        return Json(new { success = false, message = $"Kho hàng chỉ còn tối đa {stock.SoLuong} sản phẩm kích cỡ này." });
+                    }
+                    item.SoLuong = soLuong;
+                }
+
+                await SaveCart(cart);
+
+                return Json(new
+                {
+                    success = true,
+                    total = item != null ? item.ThanhTien : 0,
+                    cartTotal = cart.Sum(x => x.ThanhTien)
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
             }
         }
 
-        SaveCart(cart);
-
-        if (!string.IsNullOrEmpty(message))
+        public async Task<IActionResult> Remove(string maSP, string size)
         {
-            TempData["SuccessMessage"] = message;
-        }
+            var cart = await GetCart();
+            var item = cart.FirstOrDefault(x => x.MaSP == maSP && x.Size == size);
 
-        if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
-        {
-            return Redirect(returnUrl);
-        }
-        return RedirectToAction("Index", "Home");
-    }
-
-    public IActionResult Remove(string maSP, string size)
-    {
-        var cart = GetCart();
-        var item = cart.FirstOrDefault(p => p.MaSP == maSP && p.Size == size);
-        string tenSP = item?.TenSP;
-
-        if (item != null)
-        {
-            cart.Remove(item);
-            SaveCart(cart);
-            TempData["SuccessMessage"] = $"Đã xóa sản phẩm {tenSP} khỏi giỏ hàng.";
-        }
-
-        return RedirectToAction("Index");
-    }
-
-    [HttpGet]
-    public IActionResult Checkout()
-    {
-        if (HttpContext.Session.GetInt32("MaND") == null)
-            return RedirectToAction("Login", "Account");
-
-        var cart = GetCart();
-        decimal total = cart.Sum(c => c.Gia > 0 ? c.ThanhTien : 0);
-
-        if (cart.Count == 0 || total <= 0)
-        {
-            TempData["ErrorMessage"] = "Giỏ hàng của bạn đang trống hoặc tổng tiền không hợp lệ để tiến hành thanh toán.";
-            return RedirectToAction("Index");
-        }
-
-        ViewBag.Total = total;
-        return View();
-    }
-
-    [HttpPost]
-    public IActionResult Checkout(string diaChi, string sdt, string nguoiNhan, string phuongThucTT)
-    {
-        var cart = GetCart();
-        decimal total = cart.Sum(c => c.Gia > 0 ? c.ThanhTien : 0);
-
-        if (HttpContext.Session.GetInt32("MaND") == null || cart.Count == 0 || total <= 0)
-        {
-            TempData["ErrorMessage"] = "Giỏ hàng không hợp lệ để tiến hành thanh toán.";
-            return RedirectToAction("Index");
-        }
-
-        int maND = HttpContext.Session.GetInt32("MaND").Value;
-
-        var order = new DonHang
-        {
-            MaDH = "DH" + DateTime.Now.Ticks,
-            MaND = maND,
-            NgayDat = DateTime.Now,
-            TrangThai = "Chờ xử lý",
-            TongTien = total,
-            TenNguoiNhan = nguoiNhan,
-            SoDienThoai = sdt,
-            DiaChiGiaoHang = diaChi,
-            PhuongThucTT = phuongThucTT ?? "COD"
-        };
-        _context.DonHangs.Add(order);
-
-        foreach (var c in cart)
-        {
-            if (c.Gia <= 0 || string.IsNullOrEmpty(c.MaSP) || string.IsNullOrEmpty(c.Size)) continue;
-
-            _context.ChiTietDonHangs.Add(new ChiTietDonHang
+            if (item != null)
             {
-                MaDH = order.MaDH,
-                MaSP = c.MaSP,
-                Size = c.Size,
-                SoLuong = c.SoLuong,
-                GiaBan = c.Gia
-            });
-
-            var productDetail = _context.ChiTietSanPhams
-                                        .FirstOrDefault(pd => pd.MaSP == c.MaSP && pd.Size == c.Size);
-            if (productDetail != null)
-            {
-                productDetail.SoLuong -= c.SoLuong;
-                if (productDetail.SoLuong < 0) productDetail.SoLuong = 0;
-            }
-        }
-
-        var gh = _context.GioHangs
-            .Include(g => g.ChiTietGioHangs)
-            .FirstOrDefault(g => g.MaND == maND && g.TrangThai == "Chờ xử lý");
-
-        if (gh != null)
-        {
-            _context.ChiTietGioHangs.RemoveRange(gh.ChiTietGioHangs);
-            _context.GioHangs.Remove(gh);
-        }
-
-        try
-        {
-            _context.SaveChanges();
-
-            HttpContext.Session.Remove("GioHang");
-            HttpContext.Session.Remove("CartCount");
-
-            TempData["SuccessMessage"] = "Bạn đã đặt hàng thành công! Đơn hàng đang được xử lý.";
-            TempData["Total"] = total.ToString("N0") + " đ";
-            TempData["NguoiNhan"] = nguoiNhan;
-            TempData["DiaChi"] = diaChi;
-
-            return RedirectToAction("Success", "Cart");
-        }
-        catch (Microsoft.EntityFrameworkCore.DbUpdateException ex)
-        {
-            string innerError = ex.InnerException?.Message ?? ex.Message;
-
-            foreach (var entry in _context.ChangeTracker.Entries())
-            {
-                entry.State = EntityState.Detached;
+                cart.Remove(item);
+                await SaveCart(cart);
+                TempData["Success"] = "Đã loại bỏ mặt hàng khỏi giỏ thành công.";
             }
 
-            TempData["ErrorMessage"] = $"Lỗi: Đặt hàng thất bại. Chi tiết lỗi: {innerError}";
-            return RedirectToAction("Index", "Cart");
+            return RedirectToAction(nameof(Index));
         }
-    }
 
-    public IActionResult Success()
-    {
-        return View();
+        public async Task<IActionResult> Clear()
+        {
+            await SaveCart(new List<CartItem>());
+            TempData["Success"] = "Đã xóa sạch toàn bộ giỏ hàng hiện hành.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        #endregion
+
+        #region Quy Trình Checkout Mua Hàng Kiểu Shopee
+
+        [HttpGet]
+        public async Task<IActionResult> Checkout(List<string> selectedItems)
+        {
+            if (!CurrentUserId.HasValue)
+            {
+                TempData["Error"] = "Vui lòng đăng nhập hệ thống để thực hiện mua hàng.";
+                return RedirectToAction("Login", "Account");
+            }
+
+            if (selectedItems == null || !selectedItems.Any())
+            {
+                TempData["Error"] = "Vui lòng tích chọn ít nhất một sản phẩm để tiến hành đặt hàng.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var allCart = await GetCart();
+
+            var checkoutItems = allCart.Where(item =>
+                selectedItems.Contains($"{item.MaSP}|{item.Size}")).ToList();
+
+            if (!checkoutItems.Any())
+            {
+                TempData["Error"] = "Danh sách sản phẩm bạn chọn mua không khả dụng.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var user = await _context.NguoiDungs.FindAsync(CurrentUserId.Value);
+            ViewBag.UserTenND = user?.TenND;
+            ViewBag.UserSdt = user?.SoDienThoai;
+            ViewBag.UserDiaChi = user?.DiaChi;
+
+            ViewBag.Total = checkoutItems.Sum(x => x.ThanhTien);
+            ViewBag.SelectedItems = selectedItems;
+
+            return View(checkoutItems);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Checkout(string nguoiNhan, string sdt, string diaChi, string phuongThucTT, List<string> selectedItems)
+        {
+            if (!CurrentUserId.HasValue)
+                return RedirectToAction("Login", "Account");
+
+            if (selectedItems == null || !selectedItems.Any())
+            {
+                TempData["Error"] = "Dữ liệu đơn hàng chốt mua không hợp lệ.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var allCart = await GetCart();
+
+            var checkoutItems = allCart.Where(item => selectedItems.Contains($"{item.MaSP}|{item.Size}")).ToList();
+            var remainingItems = allCart.Where(item => !selectedItems.Contains($"{item.MaSP}|{item.Size}")).ToList();
+
+            if (!checkoutItems.Any())
+            {
+                TempData["Error"] = "Vui lòng tích chọn mặt hàng muốn thanh toán.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            foreach (var item in checkoutItems)
+            {
+                var stock = await _context.ChiTietSanPhams
+                    .FirstOrDefaultAsync(x => x.MaSP == item.MaSP && x.Size == item.Size);
+
+                if (stock == null || stock.SoLuong < item.SoLuong)
+                {
+                    TempData["ErrorMessage"] = $"Sản phẩm <strong>{item.TenSP} (Size {item.Size})</strong> hiện tại đã hết hoặc không đủ cung ứng.";
+                    return RedirectToAction(nameof(Checkout), new { selectedItems = selectedItems });
+                }
+                stock.SoLuong -= item.SoLuong;
+            }
+
+            var donHang = new DonHang
+            {
+                MaDH = $"DH{DateTime.Now.Ticks}",
+                MaND = CurrentUserId.Value,
+                NgayDat = DateTime.Now,
+                TenNguoiNhan = nguoiNhan,
+                SoDienThoai = sdt,
+                DiaChiGiaoHang = diaChi,
+                PhuongThucTT = phuongThucTT,
+                TrangThai = phuongThucTT == "VNPay" ? "Chờ thanh toán" : "Chờ xử lý",
+                TongTien = checkoutItems.Sum(x => x.ThanhTien)
+            };
+
+            _context.DonHangs.Add(donHang);
+
+            foreach (var item in checkoutItems)
+            {
+                _context.ChiTietDonHangs.Add(new ChiTietDonHang
+                {
+                    MaDH = donHang.MaDH,
+                    MaSP = item.MaSP,
+                    Size = item.Size,
+                    SoLuong = item.SoLuong,
+                    GiaBan = item.Gia
+                });
+            }
+
+            await _context.SaveChangesAsync();
+
+            await SaveCart(remainingItems);
+
+            if (phuongThucTT == "VNPay")
+            {
+                return RedirectToAction("CreatePaymentUrl", "Payment", new
+                {
+                    amount = donHang.TongTien,
+                    orderId = donHang.MaDH
+                });
+            }
+
+            return RedirectToAction(nameof(Success));
+        }
+
+        public IActionResult Success()
+        {
+            return View();
+        }
+
+        #endregion
     }
 }

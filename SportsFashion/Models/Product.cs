@@ -29,5 +29,6 @@ namespace SportsFashion.Models
         public virtual DanhMuc DanhMuc { get; set; }
 
         public virtual ICollection<ChiTietSanPham> ChiTietSanPhams { get; set; }
+            = new List<ChiTietSanPham>();
     }
 }

@@ -20,5 +20,6 @@ namespace SportsFashion.Models
         public string TrangThai { get; set; } = "Chưa đặt hàng";
 
         public virtual ICollection<ChiTietGioHang> ChiTietGioHangs { get; set; }
+            = new List<ChiTietGioHang>();
     }
 }

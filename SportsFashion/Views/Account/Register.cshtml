@@ -1,58 +1,91 @@
 ﻿@model SportsFashion.Models.NguoiDung
+
 @{
-    ViewData["Title"] = "Đăng ký";
+    ViewData["Title"] = "Đăng ký tài khoản";
 }
 
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
-                <div class="card-header text-white text-center py-4" style="background-color: #0f172a;">
-                    <h3 class="mb-0 fw-bold text-uppercase"><i class="fa-solid fa-user-plus me-2 text-warning"></i> Đăng Ký</h3>
+        <div class="col-lg-6 col-md-9">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="text-center text-white py-4" style="background: linear-gradient(135deg,#0f172a,#1e293b);">
+                    <h2 class="fw-bold mb-1">
+                        <i class="fa-solid fa-user-plus text-success me-2"></i>ĐĂNG KÝ TÀI KHOẢN
+                    </h2>
+                    <small class="text-muted-light text-opacity-75">Tạo tài khoản cá nhân để trải nghiệm dịch vụ mua sắm tốt nhất</small>
                 </div>
-                <div class="card-body p-4 bg-white">
-                    @if (ViewBag.Error != null)
-                    {
-                        <div class="alert alert-danger d-flex align-items-center">
-                            <i class="fa-solid fa-triangle-exclamation me-2"></i> @ViewBag.Error
-                        </div>
-                    }
 
+                <div class="card-body p-4">
                     <form asp-action="Register" method="post">
-                        <div class="row g-3">
-                            <div class="col-12">
-                                <label class="form-label fw-bold text-secondary">Họ và tên</label>
-                                <input asp-for="TenND" class="form-control bg-light" placeholder="Ví dụ: Nguyễn Văn A" required />
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 d-none"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="TenND" class="fw-semibold mb-2 text-secondary">Họ và tên <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-user"></i></span>
+                                <input asp-for="TenND" class="form-control form-control-lg fs-6" placeholder="Ví dụ: Nguyễn Văn A" />
                             </div>
-                            <div class="col-12">
-                                <label class="form-label fw-bold text-secondary">Email</label>
-                                <input asp-for="Email" type="email" class="form-control bg-light" placeholder="name@example.com" required />
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label fw-bold text-secondary">Số điện thoại</label>
-                                <input asp-for="SoDienThoai" class="form-control bg-light" placeholder="09xx..." />
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label fw-bold text-secondary">Mật khẩu</label>
-                                <input asp-for="MatKhau" type="password" class="form-control bg-light" required />
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label fw-bold text-secondary">Địa chỉ</label>
-                                <textarea asp-for="DiaChi" class="form-control bg-light" rows="2" placeholder="Địa chỉ giao hàng..."></textarea>
-                            </div>
+                            <span asp-validation-for="TenND" class="text-danger small mt-1 d-block"></span>
                         </div>
 
-                        <div class="d-grid mt-4">
-                            <button type="submit" class="btn btn-success fw-bold py-2 shadow-sm text-uppercase">Hoàn tất đăng ký</button>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="fw-semibold mb-2 text-secondary">Địa chỉ Email <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-envelope"></i></span>
+                                <input asp-for="Email" class="form-control form-control-lg fs-6" placeholder="name@example.com" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SoDienThoai" class="fw-semibold mb-2 text-secondary">Số điện thoại</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-phone"></i></span>
+                                <input asp-for="SoDienThoai" class="form-control form-control-lg fs-6" placeholder="Ví dụ: 0987654321" />
+                            </div>
+                            <span asp-validation-for="SoDienThoai" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DiaChi" class="fw-semibold mb-2 text-secondary">Địa chỉ giao hàng mặc định</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-location-dot"></i></span>
+                                <textarea asp-for="DiaChi" class="form-control fs-6" rows="2" placeholder="Số nhà, tên đường, phường/xã, quận/huyện..."></textarea>
+                            </div>
+                            <span asp-validation-for="DiaChi" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="MatKhau" class="fw-semibold mb-2 text-secondary">Mật khẩu bảo mật <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-key"></i></span>
+                                <input asp-for="MatKhau" type="password" class="form-control form-control-lg fs-6" placeholder="Tạo mật khẩu an toàn" />
+                            </div>
+                            <span asp-validation-for="MatKhau" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-success btn-lg fw-bold py-2 shadow-sm rounded-3">
+                                Đăng ký
+                            </button>
                         </div>
                     </form>
 
-                    <div class="text-center mt-3 pt-3 border-top">
-                        <span class="text-muted small">Đã có tài khoản?</span>
-                        <a asp-action="Login" class="text-decoration-none fw-bold ms-1" style="color: #0f172a;">Đăng nhập</a>
+                    <div class="text-center mt-4">
+                        <span class="text-secondary">Đã có tài khoản thành viên?</span>
+                        <a asp-action="Login" class="fw-bold text-decoration-none text-primary ms-1">Đăng nhập ngay</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

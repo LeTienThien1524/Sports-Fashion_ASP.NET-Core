@@ -9,7 +9,9 @@ public class ProductManagerController : Controller
     private readonly SportsFashionContext _context;
     private readonly IWebHostEnvironment _environment;
 
-    public ProductManagerController(SportsFashionContext context, IWebHostEnvironment environment)
+    public ProductManagerController(
+        SportsFashionContext context,
+        IWebHostEnvironment environment)
     {
         _context = context;
         _environment = environment;
@@ -20,298 +22,455 @@ public class ProductManagerController : Controller
         return HttpContext.Session.GetString("Quyen") == "Admin";
     }
 
-    // Hiển thị danh sách sản phẩm
+    #region Product
+
     public async Task<IActionResult> Index(string searchString)
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction("Login", "Account");
 
-        var productsQuery = _context.SanPhams.Include(p => p.DanhMuc).AsQueryable();
+        var query = _context.SanPhams
+            .Include(x => x.DanhMuc)
+            .AsQueryable();
 
-        if (!String.IsNullOrEmpty(searchString))
+        if (!string.IsNullOrWhiteSpace(searchString))
         {
-            productsQuery = productsQuery.Where(p =>
-                p.TenSP.Contains(searchString) ||
-                p.MaSP.Contains(searchString)
-            );
-            ViewData["CurrentFilter"] = searchString;
+            query = query.Where(x =>
+                x.MaSP.Contains(searchString) ||
+                x.TenSP.Contains(searchString));
+
+            ViewBag.SearchString = searchString;
         }
 
-        var products = await productsQuery.ToListAsync();
-        return View(products);
+        return View(await query
+            .OrderByDescending(x => x.MaSP)
+            .ToListAsync());
     }
 
-    // GET: Chi tiết Sản phẩm & Tồn kho
     public async Task<IActionResult> Details(string id)
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction("Login", "Account");
 
-        var sanPham = await _context.SanPhams
-            .Include(s => s.DanhMuc)
-            .Include(s => s.ChiTietSanPhams)
-            .FirstOrDefaultAsync(m => m.MaSP == id);
+        if (string.IsNullOrEmpty(id))
+            return NotFound();
 
-        if (sanPham == null) return NotFound();
+        var product = await _context.SanPhams
+            .Include(x => x.DanhMuc)
+            .Include(x => x.ChiTietSanPhams)
+            .FirstOrDefaultAsync(x => x.MaSP == id);
 
-        return View(sanPham);
+        if (product == null)
+            return NotFound();
+
+        return View(product);
     }
 
-    // GET: Tạo mới Sản phẩm
+    [HttpGet]
     public IActionResult Create()
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction("Login", "Account");
 
-        ViewBag.MaDM = new SelectList(_context.DanhMucs, "MaDM", "TenDM");
+        ViewBag.MaDM = new SelectList(
+            _context.DanhMucs,
+            "MaDM",
+            "TenDM");
+
         return View();
     }
 
-    // POST: Tạo mới Sản phẩm
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(SanPham sanPham, IFormFile imageFile)
+    public async Task<IActionResult> Create(
+        SanPham model,
+        IFormFile imageFile)
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction("Login", "Account");
 
         ModelState.Remove("DanhMuc");
         ModelState.Remove("ChiTietSanPhams");
 
-        if (_context.SanPhams.Any(p => p.MaSP == sanPham.MaSP))
+        if (_context.SanPhams.Any(x => x.MaSP == model.MaSP))
         {
-            ModelState.AddModelError("MaSP", "Mã sản phẩm này đã tồn tại.");
+            ModelState.AddModelError(
+                "MaSP",
+                "Mã sản phẩm đã tồn tại.");
         }
-        // Kiểm tra file ảnh (bắt buộc)
+
         if (imageFile == null)
         {
-            ModelState.AddModelError("HinhAnh", "Vui lòng chọn hình ảnh cho sản phẩm.");
+            ModelState.AddModelError(
+                "HinhAnh",
+                "Vui lòng chọn ảnh sản phẩm.");
         }
 
-
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            // Xử lý upload ảnh
-            if (imageFile != null)
-            {
-                string fileName = Guid.NewGuid().ToString() + Path.GetExtension(imageFile.FileName);
-                string uploadPath = Path.Combine(_environment.WebRootPath, "image");
+            ViewBag.MaDM = new SelectList(
+                _context.DanhMucs,
+                "MaDM",
+                "TenDM",
+                model.MaDM);
 
-                if (!Directory.Exists(uploadPath)) Directory.CreateDirectory(uploadPath);
-
-                string filePath = Path.Combine(uploadPath, fileName);
-                using (var fileStream = new FileStream(filePath, FileMode.Create))
-                {
-                    await imageFile.CopyToAsync(fileStream);
-                }
-                sanPham.HinhAnh = fileName;
-            }
-
-            _context.Add(sanPham);
-            await _context.SaveChangesAsync();
-            TempData["Success"] = $"Tạo sản phẩm '{sanPham.TenSP}' thành công! Vui lòng thêm Size/Tồn kho.";
-            return RedirectToAction(nameof(Details), new { id = sanPham.MaSP });
+            return View(model);
         }
 
-        TempData["Error"] = "Lỗi khi tạo sản phẩm. Vui lòng kiểm tra dữ liệu và hình ảnh.";
-        ViewBag.MaDM = new SelectList(_context.DanhMucs, "MaDM", "TenDM", sanPham.MaDM);
-        return View(sanPham);
+        string fileName =
+            Guid.NewGuid() +
+            Path.GetExtension(imageFile.FileName);
+
+        string folder =
+            Path.Combine(
+                _environment.WebRootPath,
+                "image");
+
+        if (!Directory.Exists(folder))
+            Directory.CreateDirectory(folder);
+
+        string filePath =
+            Path.Combine(folder, fileName);
+
+        using (var stream =
+               new FileStream(
+                   filePath,
+                   FileMode.Create))
+        {
+            await imageFile.CopyToAsync(stream);
+        }
+
+        model.HinhAnh = fileName;
+
+        _context.SanPhams.Add(model);
+
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] =
+            "Thêm sản phẩm thành công.";
+
+        return RedirectToAction(
+            nameof(Details),
+            new { id = model.MaSP });
     }
 
-    // GET: Sửa Sản phẩm
+    [HttpGet]
     public async Task<IActionResult> Edit(string id)
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction("Login", "Account");
 
-        var sanPham = await _context.SanPhams.FindAsync(id);
-        if (sanPham == null) return NotFound();
+        var product =
+            await _context.SanPhams
+            .FindAsync(id);
 
-        ViewBag.MaDM = new SelectList(_context.DanhMucs, "MaDM", "TenDM", sanPham.MaDM);
-        return View(sanPham);
+        if (product == null)
+            return NotFound();
+
+        ViewBag.MaDM = new SelectList(
+            _context.DanhMucs,
+            "MaDM",
+            "TenDM",
+            product.MaDM);
+
+        return View(product);
     }
 
-    // POST: Sửa Sản phẩm
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(string id, SanPham sanPham, IFormFile imageFile)
+    public async Task<IActionResult> Edit(
+        string id,
+        SanPham model,
+        IFormFile imageFile)
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction("Login", "Account");
 
-        if (id != sanPham.MaSP) return NotFound();
+        if (id != model.MaSP)
+            return NotFound();
 
         ModelState.Remove("DanhMuc");
         ModelState.Remove("ChiTietSanPhams");
 
-        if (ModelState.IsValid)
+        var product =
+            await _context.SanPhams
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x =>
+                x.MaSP == id);
+
+        if (product == null)
+            return NotFound();
+
+        if (!ModelState.IsValid)
         {
-            var productToUpdate = await _context.SanPhams.AsNoTracking().FirstOrDefaultAsync(p => p.MaSP == id);
-            if (productToUpdate == null)
-            {
-                TempData["Error"] = "Không tìm thấy sản phẩm cần cập nhật.";
-                return NotFound();
-            }
+            ViewBag.MaDM = new SelectList(
+                _context.DanhMucs,
+                "MaDM",
+                "TenDM",
+                model.MaDM);
 
-            // Xử lý upload ảnh mới
-            if (imageFile != null)
-            {
-                string fileName = Guid.NewGuid().ToString() + Path.GetExtension(imageFile.FileName);
-                string uploadPath = Path.Combine(_environment.WebRootPath, "image");
-                string filePath = Path.Combine(uploadPath, fileName);
-
-                using (var fileStream = new FileStream(filePath, FileMode.Create))
-                {
-                    await imageFile.CopyToAsync(fileStream);
-                }
-                sanPham.HinhAnh = fileName;
-            }
-            else
-            {
-                // Giữ lại tên ảnh cũ nếu không upload ảnh mới
-                sanPham.HinhAnh = productToUpdate.HinhAnh;
-            }
-
-            try
-            {
-                sanPham.MaSP = id;
-                _context.Update(sanPham);
-                await _context.SaveChangesAsync();
-                TempData["Success"] = $"Cập nhật sản phẩm '{sanPham.TenSP}' thành công!";
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!SanPhamExists(sanPham.MaSP)) return NotFound();
-                else throw;
-            }
-            return RedirectToAction(nameof(Details), new { id = id });
+            return View(model);
         }
 
-        TempData["Error"] = "Lỗi khi cập nhật sản phẩm. Vui lòng kiểm tra dữ liệu.";
-        ViewBag.MaDM = new SelectList(_context.DanhMucs, "MaDM", "TenDM", sanPham.MaDM);
-        return View(sanPham);
-    }
-
-    // Xóa sản phẩm
-    public async Task<IActionResult> Delete(string id)
-    {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
-
-        var sanPham = await _context.SanPhams
-            .Include(p => p.ChiTietSanPhams)
-            .FirstOrDefaultAsync(p => p.MaSP == id);
-
-        if (sanPham != null)
+        if (imageFile != null)
         {
-            _context.SanPhams.Remove(sanPham);
-            await _context.SaveChangesAsync();
-            TempData["Success"] = $"Xóa sản phẩm '{sanPham.TenSP}' thành công.";
+            string fileName =
+                Guid.NewGuid() +
+                Path.GetExtension(imageFile.FileName);
+
+            string folder =
+                Path.Combine(
+                    _environment.WebRootPath,
+                    "image");
+
+            if (!Directory.Exists(folder))
+                Directory.CreateDirectory(folder);
+
+            string filePath =
+                Path.Combine(folder, fileName);
+
+            using (var stream =
+                   new FileStream(
+                       filePath,
+                       FileMode.Create))
+            {
+                await imageFile.CopyToAsync(stream);
+            }
+
+            model.HinhAnh = fileName;
+
+            if (!string.IsNullOrEmpty(product.HinhAnh))
+            {
+                string oldFile =
+                    Path.Combine(
+                        folder,
+                        product.HinhAnh);
+
+                if (System.IO.File.Exists(oldFile))
+                    System.IO.File.Delete(oldFile);
+            }
         }
         else
         {
-            TempData["Error"] = "Không tìm thấy sản phẩm cần xóa.";
+            model.HinhAnh =
+                product.HinhAnh;
         }
-        return RedirectToAction(nameof(Index));
+
+        _context.SanPhams.Update(model);
+
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] =
+            "Cập nhật sản phẩm thành công.";
+
+        return RedirectToAction(
+            nameof(Details),
+            new { id });
     }
 
-    private bool SanPhamExists(string id)
+    public async Task<IActionResult> Delete(string id)
     {
-        return _context.SanPhams.Any(e => e.MaSP == id);
+        if (!IsAdmin())
+            return RedirectToAction("Login", "Account");
+
+        var product =
+            await _context.SanPhams
+            .Include(x => x.ChiTietSanPhams)
+            .Include(x => x.ChiTietSanPhams)
+            .FirstOrDefaultAsync(x =>
+                x.MaSP == id);
+
+        if (product == null)
+        {
+            TempData["Error"] =
+                "Không tìm thấy sản phẩm.";
+
+            return RedirectToAction(
+                nameof(Index));
+        }
+
+        if (product.ChiTietSanPhams.Any())
+        {
+            TempData["Error"] =
+                "Không thể xóa sản phẩm đã phát sinh đơn hàng.";
+
+            return RedirectToAction(
+                nameof(Index));
+        }
+
+        _context.ChiTietSanPhams.RemoveRange(
+            product.ChiTietSanPhams);
+
+        _context.SanPhams.Remove(product);
+
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] =
+            "Xóa sản phẩm thành công.";
+
+        return RedirectToAction(
+            nameof(Index));
     }
 
-    // ========================================================
-    // QUẢN LÝ CHI TIẾT SẢN PHẨM (SIZE & SỐ LƯỢNG)
-    // ========================================================
+    #endregion
 
-    // GET: Thêm mới size/tồn kho
-    public IActionResult AddProductDetail(string maSP)
+    #region Product Detail
+
+    [HttpGet]
+    public IActionResult AddProductDetail(
+        string maSP)
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction(
+                "Login",
+                "Account");
+
         ViewBag.MaSP = maSP;
-        return View(new ChiTietSanPham { MaSP = maSP });
+
+        return View(
+            new ChiTietSanPham
+            {
+                MaSP = maSP
+            });
     }
 
-    // POST: Thêm mới size/tồn kho
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> AddProductDetail(ChiTietSanPham chiTietSanPham)
+    public async Task<IActionResult> AddProductDetail(
+        ChiTietSanPham model)
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction(
+                "Login",
+                "Account");
 
         ModelState.Remove("SanPham");
 
-        if (_context.ChiTietSanPhams.Any(ct => ct.MaSP == chiTietSanPham.MaSP && ct.Size == chiTietSanPham.Size))
+        bool exists =
+            await _context
+            .ChiTietSanPhams
+            .AnyAsync(x =>
+                x.MaSP == model.MaSP &&
+                x.Size == model.Size);
+
+        if (exists)
         {
-            ModelState.AddModelError("Size", "Kích cỡ này đã tồn tại cho sản phẩm này.");
+            ModelState.AddModelError(
+                "Size",
+                "Size đã tồn tại.");
         }
 
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            _context.Add(chiTietSanPham);
-            await _context.SaveChangesAsync();
-            TempData["Success"] = $"Thêm Size {chiTietSanPham.Size} với số lượng {chiTietSanPham.SoLuong} thành công.";
-            return RedirectToAction(nameof(Details), new { id = chiTietSanPham.MaSP });
+            ViewBag.MaSP = model.MaSP;
+            return View(model);
         }
 
-        TempData["Error"] = "Lỗi khi thêm Size. Vui lòng kiểm tra Size không trùng lặp và Số lượng.";
-        ViewBag.MaSP = chiTietSanPham.MaSP;
-        return View(chiTietSanPham);
+        _context.ChiTietSanPhams.Add(model);
+
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] =
+            "Thêm size thành công.";
+
+        return RedirectToAction(
+            nameof(Details),
+            new
+            {
+                id = model.MaSP
+            });
     }
 
-    // GET: Sửa size/tồn kho (Sử dụng khóa kép: MaSP và Size)
-    public async Task<IActionResult> EditProductDetail(string maSP, string size)
+    [HttpGet]
+    public async Task<IActionResult>
+        EditProductDetail(
+        string maSP,
+        string size)
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction(
+                "Login",
+                "Account");
 
-        var chiTiet = await _context.ChiTietSanPhams
-            .FirstOrDefaultAsync(ct => ct.MaSP == maSP && ct.Size == size);
+        var detail =
+            await _context
+            .ChiTietSanPhams
+            .FirstOrDefaultAsync(x =>
+                x.MaSP == maSP &&
+                x.Size == size);
 
-        if (chiTiet == null) return NotFound();
+        if (detail == null)
+            return NotFound();
 
-        return View(chiTiet);
+        return View(detail);
     }
 
-    // POST: Sửa size/tồn kho (chỉ cho phép sửa Số lượng) hoặc Xóa
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> EditProductDetail(string maSP, string size, ChiTietSanPham chiTietSanPham, string action)
+    public async Task<IActionResult>
+        EditProductDetail(
+        string maSP,
+        string size,
+        int soLuong)
     {
-        if (!IsAdmin()) return RedirectToAction("Login", "Account");
+        if (!IsAdmin())
+            return RedirectToAction(
+                "Login",
+                "Account");
 
-        var existingDetail = await _context.ChiTietSanPhams
-            .FirstOrDefaultAsync(c => c.MaSP == maSP && c.Size == size);
+        var detail =
+            await _context
+            .ChiTietSanPhams
+            .FirstOrDefaultAsync(x =>
+                x.MaSP == maSP &&
+                x.Size == size);
 
-        if (existingDetail == null) return NotFound();
+        if (detail == null)
+            return NotFound();
 
-        // Nếu người dùng chọn XÓA
-        if (action == "Delete")
-        {
-            _context.ChiTietSanPhams.Remove(existingDetail);
-            await _context.SaveChangesAsync();
-            TempData["Success"] = $"Xóa Size {existingDetail.Size} thành công.";
-            return RedirectToAction(nameof(Details), new { id = maSP });
-        }
+        detail.SoLuong = soLuong;
 
-        // Nếu người dùng chọn SỬA (chỉ sửa số lượng)
-        ModelState.Remove("SanPham");
-        ModelState.Remove("Size");
-        ModelState.Remove("MaSP");
+        await _context.SaveChangesAsync();
 
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                existingDetail.SoLuong = chiTietSanPham.SoLuong;
-                _context.ChiTietSanPhams.Update(existingDetail);
-                await _context.SaveChangesAsync();
+        TempData["Success"] =
+            "Cập nhật tồn kho thành công.";
 
-                TempData["Success"] = $"Cập nhật Số lượng Size {existingDetail.Size} thành công.";
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.ChiTietSanPhams.Any(e => e.MaSP == maSP && e.Size == size)) return NotFound();
-                else throw;
-            }
-            return RedirectToAction(nameof(Details), new { id = maSP });
-        }
-
-        TempData["Error"] = "Lỗi khi cập nhật Số lượng. Vui lòng kiểm tra dữ liệu.";
-        chiTietSanPham.MaSP = maSP;
-        chiTietSanPham.Size = size;
-        return View(chiTietSanPham);
+        return RedirectToAction(
+            nameof(Details),
+            new { id = maSP });
     }
+
+    public async Task<IActionResult>
+        DeleteProductDetail(
+        string maSP,
+        string size)
+    {
+        if (!IsAdmin())
+            return RedirectToAction(
+                "Login",
+                "Account");
+
+        var detail =
+            await _context
+            .ChiTietSanPhams
+            .FirstOrDefaultAsync(x =>
+                x.MaSP == maSP &&
+                x.Size == size);
+
+        if (detail == null)
+            return NotFound();
+
+        _context.ChiTietSanPhams.Remove(detail);
+
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] =
+            "Xóa size thành công.";
+
+        return RedirectToAction(
+            nameof(Details),
+            new { id = maSP });
+    }
+
+    #endregion
 }

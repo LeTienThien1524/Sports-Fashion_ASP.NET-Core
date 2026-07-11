@@ -4,49 +4,78 @@
 
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-md-5 col-lg-4">
-            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
-                <div class="card-header text-white text-center py-4" style="background-color: #0f172a;">
-                    <h3 class="mb-0 fw-bold text-uppercase"><i class="fa-solid fa-right-to-bracket me-2 text-warning"></i> Đăng Nhập</h3>
+        <div class="col-lg-5 col-md-7">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="text-center text-white py-4" style="background: linear-gradient(135deg,#0f172a,#1e293b);">
+                    <h2 class="fw-bold mb-1">
+                        <i class="fa-solid fa-right-to-bracket text-warning me-2"></i>ĐĂNG NHẬP
+                    </h2>
+                    <small class="text-muted-light text-opacity-75">Chào mừng bạn quay trở lại với Sports Fashion</small>
                 </div>
-                <div class="card-body p-4 bg-white">
+
+                <div class="card-body p-4 shadow-sm">
                     @if (ViewBag.Error != null)
                     {
-                        <div class="alert alert-danger d-flex align-items-center" role="alert">
-                            <i class="fa-solid fa-circle-exclamation me-2"></i> @ViewBag.Error
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fa-solid fa-circle-exclamation me-2"></i>@ViewBag.Error
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     }
-
                     @if (TempData["Success"] != null)
                     {
-                        <div class="alert alert-success d-flex align-items-center" role="alert">
-                            <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fa-solid fa-circle-check me-2"></i>@TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>@TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     }
 
                     <form asp-action="Login" method="post">
+                        @Html.AntiForgeryToken()
+
                         <div class="mb-3">
-                            <label class="form-label fw-bold text-secondary">Email</label>
+                            <label class="fw-semibold mb-2 text-secondary">Email</label>
                             <div class="input-group">
-                                <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-envelope text-muted"></i></span>
-                                <input type="email" name="email" class="form-control border-start-0 ps-0 bg-light" placeholder="Nhập email của bạn" required />
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-envelope"></i></span>
+                                <input type="email" name="email" class="form-control form-control-lg fs-6" placeholder="name@example.com" required />
                             </div>
                         </div>
+
                         <div class="mb-4">
-                            <label class="form-label fw-bold text-secondary">Mật khẩu</label>
+                            <label class="fw-semibold mb-2 text-secondary">Mật khẩu</label>
                             <div class="input-group">
-                                <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-lock text-muted"></i></span>
-                                <input type="password" name="password" class="form-control border-start-0 ps-0 bg-light" placeholder="Nhập mật khẩu" required />
+                                <span class="input-group-text bg-light text-secondary"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" name="password" class="form-control form-control-lg fs-6" placeholder="Nhập mật khẩu" required />
                             </div>
                         </div>
+
                         <div class="d-grid mb-3">
-                            <button type="submit" class="btn btn-warning fw-bold text-dark py-2 shadow-sm text-uppercase">Đăng nhập ngay</button>
+                            <button type="submit" class="btn btn-warning btn-lg fw-bold text-dark py-2 shadow-sm rounded-3">
+                                Đăng Nhập
+                            </button>
+                        </div>
+
+                        <div class="text-center my-4 text-muted position-relative">
+                            <hr class="my-2">
+                            <span class="px-3 bg-white position-absolute top-50 start-50 translate-middle fw-medium">Hoặc</span>
+                        </div>
+
+                        <div class="d-grid mb-2">
+                            <a asp-action="GoogleLogin" class="btn btn-outline-dark btn-lg fs-6 py-2 d-flex align-items-center justify-content-center transition">
+                                <i class="fab fa-google text-danger me-2 fs-5"></i> Đăng nhập bằng Google
+                            </a>
                         </div>
                     </form>
 
-                    <div class="text-center mt-3 pt-3 border-top">
-                        <span class="text-muted small">Chưa có tài khoản?</span>
-                        <a asp-action="Register" class="text-decoration-none fw-bold ms-1" style="color: #0f172a;">Đăng ký miễn phí</a>
+                    <div class="text-center mt-4">
+                        <span class="text-secondary">Bạn chưa có tài khoản?</span>
+                        <a asp-action="Register" class="fw-bold text-decoration-none text-primary ms-1">Đăng ký ngay</a>
                     </div>
                 </div>
             </div>

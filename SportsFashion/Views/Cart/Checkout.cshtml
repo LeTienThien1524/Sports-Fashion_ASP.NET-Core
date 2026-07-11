@@ -1,127 +1,157 @@
 ﻿@using SportsFashion.Models
 @{
-    ViewData["Title"] = "Thanh toán";
+    ViewData["Title"] = "Xác nhận thanh toán đơn hàng";
+    var selectedItems = ViewBag.SelectedItems as List<string>;
 }
 
 <div class="container mt-5 mb-5">
-
     @if (TempData["ErrorMessage"] != null)
     {
-        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
-            <i class="fa-solid fa-triangle-exclamation me-2"></i>
-            <strong>Lỗi!</strong> @Html.Raw(TempData["ErrorMessage"])
+        <div class="alert alert-danger alert-dismissible fade show mb-4 shadow-sm" role="alert">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i> @Html.Raw(TempData["ErrorMessage"])
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
 
-    <div class="row g-5">
+    <div class="row g-4">
+        <!-- Khối trái: Form thông tin nhận hàng và thanh toán -->
         <div class="col-lg-7">
-            <h4 class="mb-4 fw-bold text-uppercase text-dark"><i class="fa-solid fa-truck-fast me-2 text-warning"></i> Thông tin giao hàng</h4>
+            <h4 class="mb-4 fw-bold text-uppercase text-dark">
+                <i class="fa-solid fa-truck-fast me-2 text-warning"></i> Địa chỉ giao nhận hàng hóa
+            </h4>
 
-            <div class="card shadow-sm border-0 rounded-3">
-                <div class="card-body p-4 p-lg-5">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
                     <form asp-action="Checkout" method="post">
-                        <div class="row g-4">
-                            <div class="col-12">
-                                <label class="form-label fw-bold text-secondary">Họ và tên người nhận</label>
-                                <div class="input-group input-group-lg">
-                                    <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-user text-muted fs-6"></i></span>
-                                    <input name="nguoiNhan" class="form-control border-start-0 ps-0 bg-light fs-6" placeholder="Nhập họ tên đầy đủ" required />
-                                </div>
-                            </div>
+                        @Html.AntiForgeryToken()
 
-                            <div class="col-12">
-                                <label class="form-label fw-bold text-secondary">Số điện thoại</label>
-                                <div class="input-group input-group-lg">
-                                    <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-phone text-muted fs-6"></i></span>
-                                    <input name="sdt" class="form-control border-start-0 ps-0 bg-light fs-6" placeholder="Ví dụ: 0912345678" required />
-                                </div>
-                            </div>
-
-                            <div class="col-12">
-                                <label class="form-label fw-bold text-secondary">Địa chỉ nhận hàng</label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-end-0 pt-3 align-items-start"><i class="fa-solid fa-location-dot text-muted fs-6"></i></span>
-                                    <textarea name="diaChi" class="form-control border-start-0 ps-0 bg-light fs-6" rows="3" placeholder="Số nhà, tên đường, phường/xã, quận/huyện..." required></textarea>
-                                </div>
-                            </div>
-                        </div>
-
-                        <h4 class="mt-5 mb-4 fw-bold text-uppercase text-dark border-top pt-4">
-                            <i class="fa-solid fa-credit-card me-2 text-primary"></i> Phương thức thanh toán
-                        </h4>
+                        <!-- ĐỒNG BỘ LUỒNG CHỌN SẢN PHẨM: Đưa danh sách chọn vào các thẻ input ẩn -->
+                        @if (selectedItems != null)
+                        {
+                            foreach (var itemKey in selectedItems)
+                            {
+                                <input type="hidden" name="selectedItems" value="@itemKey" />
+                            }
+                        }
 
                         <div class="row g-3">
                             <div class="col-12">
-                                <div class="form-check p-3 border rounded-3 bg-white">
-                                    <input class="form-check-input" type="radio" name="phuongThucTT" id="paymentCOD" value="COD" checked>
-                                    <label class="form-check-label fw-bold text-dark" for="paymentCOD">
-                                        Thanh toán khi nhận hàng (COD)
-                                    </label>
-                                    <p class="text-muted small mb-0 mt-1">Thanh toán tiền mặt cho nhân viên giao hàng.</p>
+                                <label class="form-label fw-bold text-secondary small">Họ tên người trực tiếp nhận hàng <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-user"></i></span>
+                                    <input name="nguoiNhan" class="form-control border-start-0 bg-light fs-6 fw-bold text-dark"
+                                           placeholder="Nhập tên người tiếp nhận đơn hàng" value="@ViewBag.UserTenND" required />
                                 </div>
                             </div>
 
                             <div class="col-12">
-                                <div class="form-check p-3 border rounded-3 bg-white">
-                                    <input class="form-check-input" type="radio" name="phuongThucTT" id="paymentBank" value="Bank">
-                                    <label class="form-check-label fw-bold text-dark" for="paymentBank">
-                                        Chuyển khoản Ngân hàng (Bank)
-                                    </label>
+                                <label class="form-label fw-bold text-secondary small">Số điện thoại liên hệ <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-phone"></i></span>
+                                    <input name="sdt" type="tel" pattern="[0-9]{10,11}" class="form-control border-start-0 bg-light fs-6"
+                                           placeholder="Ví dụ: 0912345678" value="@ViewBag.UserSdt" required />
+                                </div>
+                            </div>
 
-                                    <div id="bankDetails" class="alert alert-info mt-3 p-3">
-                                        <p class="fw-bold mb-3 text-center">Quét mã QR để chuyển khoản nhanh:</p>
-                                        <div class="text-center mb-3 p-2 border border-primary rounded bg-white">
-                                            <img src="~/image/qr_viettelmoney.jpg" class="img-fluid rounded" alt="Mã QR Chuyển khoản" style="max-width: 250px; height: auto;">
-                                        </div>
-
-                                        <p class="fw-bold mb-1 border-top pt-2">Hoặc chuyển khoản thủ công:</p>
-                                        <p class="mb-1"><strong>Ngân hàng:</strong> Viettel Money</p>
-                                        <p class="mb-1"><strong>Chủ tài khoản:</strong> LE TIEN THIEN</p>
-                                        <p class="mb-1"><strong>Số tài khoản:</strong> 1502200412345</p>
-                                        <p class="mb-0"><strong>Nội dung:</strong> Mã đơn hàng (sẽ được cung cấp sau khi đặt hàng)</p>
-                                    </div>
-
-                                    <p class="text-muted small mb-0 mt-1">Vui lòng chuyển khoản trước khi nhận hàng.</p>
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-secondary small">Địa chỉ nhận hàng chi tiết <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted border-end-0 pt-2 align-items-start"><i class="fa-solid fa-location-dot"></i></span>
+                                    <textarea name="diaChi" class="form-control border-start-0 bg-light fs-6" rows="3"
+                                              placeholder="Ghi cụ thể: Số nhà, ngõ/ngách, tên đường, phường/xã, quận/huyện..." required>@ViewBag.UserDiaChi</textarea>
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-5">
-                            <button class="btn btn-success w-100 btn-lg fw-bold py-3 shadow text-uppercase" type="submit">
-                                <i class="fa-solid fa-check-circle me-2"></i> Xác nhận đặt hàng
-                            </button>
-                            <div class="text-center mt-3">
-                                <a asp-action="Index" class="text-decoration-none text-muted small"><i class="fa-solid fa-arrow-left me-1"></i> Quay lại giỏ hàng</a>
+
+                        <!-- Vùng cấu hình lựa chọn phương án thanh toán -->
+                        <h4 class="mt-5 mb-4 fw-bold text-uppercase text-dark border-top pt-4">
+                            <i class="fa-solid fa-credit-card me-2 text-primary"></i> Lựa chọn Phương thức thanh toán
+                        </h4>
+
+                        <div class="d-flex flex-column gap-3">
+                            <!-- Option COD -->
+                            <div class="form-check p-3 border rounded-3 bg-white shadow-sm">
+                                <input class="form-check-input ms-0 me-2 position-static" type="radio" name="phuongThucTT" id="paymentCOD" value="COD" checked />
+                                <label class="form-check-label fw-bold text-dark ms-1 cursor-pointer" for="paymentCOD">
+                                    Thanh toán khi nhận hàng (COD)
+                                </label>
+                                <p class="text-muted small mb-0 mt-1 ps-4">Giao dịch tiền mặt trực tiếp cho nhân viên bưu tá giao hàng sau khi kiểm tra.</p>
                             </div>
+
+                            <!-- Option Bank Transfer -->
+                            <div class="form-check p-3 border rounded-3 bg-white shadow-sm">
+                                <input class="form-check-input ms-0 me-2 position-static" type="radio" name="phuongThucTT" id="paymentBank" value="Bank" />
+                                <label class="form-check-label fw-bold text-dark ms-1 cursor-pointer" for="paymentBank">
+                                    Chuyển khoản Ngân hàng điện tử (Qua mã QR)
+                                </label>
+
+                                <div id="bankDetails" class="alert alert-info mt-3 p-3 rounded-3 shadow-inner" style="display:none;">
+                                    <p class="fw-bold mb-2 text-center text-primary"><i class="fa-solid fa-qrcode me-1"></i> Quét mã QR Viettel Money thanh toán nhanh:</p>
+                                    <div class="text-center mb-3">
+                                        <img src="~/image/qr_viettelmoney.jpg" class="img-fluid rounded border shadow-sm" alt="Mã QR Chuyển khoản" style="max-width: 200px; height: auto;">
+                                    </div>
+                                    <div class="border-top pt-2 small text-dark" style="line-height: 1.6;">
+                                        <p class="mb-1"><strong>Ngân hàng đích:</strong> Viettel Money</p>
+                                        <p class="mb-1"><strong>Chủ tài khoản:</strong> LE TIEN THIEN</p>
+                                        <p class="mb-1"><strong>Số tài khoản:</strong> 1502200412345</p>
+                                        <p class="mb-0 text-muted"><em>* Ghi chú: Ghi rõ Họ tên + SĐT đặt hàng tại phần nội dung chuyển tiền.</em></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Option VNPay -->
+                            <div class="form-check p-3 border rounded-3 bg-white shadow-sm">
+                                <input class="form-check-input ms-0 me-2 position-static" type="radio" name="phuongThucTT" id="paymentVNPay" value="VNPay" />
+                                <label class="form-check-label fw-bold text-dark ms-1 cursor-pointer" for="paymentVNPay">
+                                    Cổng thanh toán điện tử VNPay trực tuyến
+                                </label>
+                                <div id="vnpayDetails" class="alert alert-primary mt-3 p-3 rounded-3" style="display:none;">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fa-solid fa-shield-halved fs-3 text-primary me-3"></i>
+                                        <p class="mb-0 small text-secondary">Hệ thống chuyển tự động hướng sang cổng thanh toán liên kết bảo mật của VNPay sau khi bạn ấn chốt đơn.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CỤM NÚT HÀNH ĐỘNG: ĐÃ ĐỒNG BỘ THÊM NÚT QUAY LẠI GIỎ HÀNG SANG TRỌNG -->
+                        <div class="mt-4 pt-2 d-flex flex-column flex-sm-row gap-3">
+                            <a asp-controller="Cart" asp-action="Index" class="btn btn-link text-decoration-none fw-bold text-dark p-0">
+                                <i class="fa-solid fa-arrow-left me-2 text-primary"></i> Trở về giỏ hàng
+                            </a>
+                            <button class="btn btn-success btn-lg fw-bold py-3 shadow rounded-3 text-uppercase order-1 order-sm-2" style="flex: 2;" type="submit">
+                                <i class="fa-solid fa-circle-check me-2"></i> Xác nhận đặt đơn mua
+                            </button>
                         </div>
                     </form>
                 </div>
             </div>
         </div>
 
+        <!-- Cột phải: Bảng thống kê tóm tắt chi phí hóa đơn được chọn -->
         <div class="col-lg-5">
-            <div class="card shadow border-0 rounded-3 bg-light bg-gradient sticky-top" style="top: 100px;">
+            <div class="card shadow border-0 rounded-4 sticky-top" style="top: 30px; background: #f8fafc;">
                 <div class="card-body p-4">
-                    <h5 class="fw-bold text-uppercase mb-4 text-dark">Đơn hàng của bạn</h5>
+                    <h5 class="fw-bold text-uppercase mb-4 text-dark border-bottom pb-2">Tóm tắt đơn hàng chốt mua</h5>
 
                     <ul class="list-group list-group-flush bg-transparent mb-3">
-                        <li class="list-group-item d-flex justify-content-between bg-transparent px-0 py-3 border-bottom border-secondary border-opacity-10">
-                            <span class="text-muted">Tổng tiền hàng</span>
-                            <span class="fw-bold">@ViewBag.Total.ToString("#,##0") đ</span>
+                        <li class="list-group-item d-flex justify-content-between bg-transparent px-0 py-3">
+                            <span class="text-muted">Tổng tiền mặt hàng đã lựa chọn</span>
+                            <span class="fw-bold text-dark">@ViewBag.Total.ToString("#,##0") đ</span>
                         </li>
-                        <li class="list-group-item d-flex justify-content-between bg-transparent px-0 py-3 border-bottom border-secondary border-opacity-10">
-                            <span class="text-muted">Phí vận chuyển</span>
-                            <span class="text-success fw-bold">Miễn phí</span>
+                        <li class="list-group-item d-flex justify-content-between bg-transparent px-0 py-3">
+                            <span class="text-muted">Phí chuyển phát giao nhận</span>
+                            <span class="text-success fw-bold"><i class="fa-solid fa-bolt"></i> Miễn phí (0đ)</span>
                         </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 pt-4">
-                            <span class="fw-bold fs-5 text-dark">Tổng thanh toán</span>
+                        <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 pt-4 border-top border-2">
+                            <span class="fw-bold text-dark fs-5">Thực tế cần thanh toán:</span>
                             <strong class="fs-3 text-danger">@ViewBag.Total.ToString("#,##0") đ</strong>
                         </li>
                     </ul>
 
-                    <div class="alert alert-warning d-flex align-items-center mt-3 mb-0" role="alert">
-                        <i class="fa-solid fa-shield-halved me-3 fs-4"></i>
-                        <small class="mb-0">Thông tin thanh toán của bạn được bảo mật tuyệt đối theo tiêu chuẩn quốc tế.</small>
+                    <div class="alert alert-warning border-0 shadow-sm d-flex align-items-center mt-4 mb-0 bg-white" role="alert">
+                        <i class="fa-solid fa-shield-halved text-warning me-3 fs-3"></i>
+                        <small class="mb-0 text-secondary" style="line-height:1.4;">Thông tin thanh toán và hồ sơ cá nhân thành viên được mã hóa an toàn nghiêm ngặt.</small>
                     </div>
                 </div>
             </div>
@@ -131,26 +161,22 @@
 
 @section Scripts {
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const cod = document.getElementById('paymentCOD');
-            const bank = document.getElementById('paymentBank');
+        document.addEventListener('DOMContentLoaded', () => {
+            const bankRadio = document.getElementById('paymentBank');
+            const vnpayRadio = document.getElementById('paymentVNPay');
             const bankDetails = document.getElementById('bankDetails');
+            const vnpayDetails = document.getElementById('vnpayDetails');
 
-            function updateBankDetails() {
-                // Kiểm tra xem radio button "Bank" có được chọn không
-                if (bank.checked) {
-                    bankDetails.style.display = 'block'; // Hiển thị chi tiết ngân hàng
-                } else {
-                    bankDetails.style.display = 'none'; // Ẩn chi tiết ngân hàng
-                }
-            }
+            const togglePaymentDetails = () => {
+                bankDetails.style.display = bankRadio.checked ? 'block' : 'none';
+                vnpayDetails.style.display = vnpayRadio.checked ? 'block' : 'none';
+            };
 
-            // Gán sự kiện thay đổi cho cả hai radio button
-            cod.addEventListener('change', updateBankDetails);
-            bank.addEventListener('change', updateBankDetails);
+            document.querySelectorAll('input[name="phuongThucTT"]').forEach(radio => {
+                radio.addEventListener('change', togglePaymentDetails);
+            });
 
-            // Chạy lần đầu để ẩn chi tiết nếu COD là mặc định
-            updateBankDetails();
+            togglePaymentDetails();
         });
     </script>
 }

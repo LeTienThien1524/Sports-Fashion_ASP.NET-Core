@@ -33,5 +33,6 @@ namespace SportsFashion.Models
         public string Quyen { get; set; } = "Khách hàng";
 
         public virtual ICollection<DonHang> DonHangs { get; set; }
+            = new List<DonHang>();
     }
 }
