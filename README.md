@@ -110,24 +110,24 @@ http://localhost:5154
 ## Hình ảnh giao diện
 ## Trang chủ
 
-![Trang chủ](docs/images/home.png)
+![Trang chủ](SportsFashion/docs/images/home.png)
 
 ## Chi tiết sản phẩm
 
-![Chi tiết sản phẩm](docs/images/product_detail.png)
+![Chi tiết sản phẩm](SportsFashion/docs/images/product_detail.png)
 
 ## Giỏ hàng
 
-![Giỏ hàng](docs/images/cart.png)
+![Giỏ hàng](SportsFashion/docs/images/cart.png)
 
 ## Thanh toán VNPay
 
-![VNPay](docs/images/checkout_vnpay.png)
+![VNPay](SportsFashion/docs/images/checkout_vnpay.png)
 
 ## Trang quản trị
 
-![Dashboard Admin](docs/images/dashboard_1.png)
-![Dashboard Admin](docs/images/dashboard_2.png)
+![Dashboard Admin](SportsFashion/docs/images/dashboard_1.png)
+![Dashboard Admin](SportsFashion/docs/images/dashboard_2.png)
 
 ## Hướng phát triển trong tương lai
 
